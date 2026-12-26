@@ -84,3 +84,5 @@ details.question[open] summary::after { content: '−'; }
 details.question p { max-width: 65ch; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+h1, h2, h3, .marque, .prix { font-variant-ligatures: none; }
+h2 + p, h2 + .chapo { margin-top: .6rem; }

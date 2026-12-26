@@ -99,7 +99,7 @@ export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLi
             {typo(`Le trésor et la carte « Bravo » attendent ensemble : ${r.tresor ? parcours[0].cartes.at(-1)!.cible.ou : ''}.`)}
             {parcours.length === 2 ? ' Les deux équipes se retrouvent au même trésor.' : ''}
           </Text>
-          <Text style={s.pied}>{typo(`Chasse créée sur ${site}. Imprimez en taille réelle, recto seul, puis coupez les cartes en deux.`)}</Text>
+          <Text style={s.pied}>{typo(`Chasse créée ${site ? `sur ${site}` : 'avec Farfouillo'}. Imprimez en taille réelle, recto seul, puis coupez les cartes en deux.`)}</Text>
         </Page>
       ))}
 

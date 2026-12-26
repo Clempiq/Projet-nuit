@@ -44,7 +44,8 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
     case 'devinette':
     case 'libre': {
       const long = Math.max(...e.lignes.map((l) => l.length));
-      const taille = niveau === 'petits' ? (long > 62 ? 19 : 22) : long > 66 ? 17 : 19;
+      // Le vers le plus long tient sur une ligne
+      const taille = Math.min(niveau === 'petits' ? 22 : 19, 1110 / long);
       return (
         <View style={{ alignItems: 'center' }}>
           {e.lignes.map((l, i) => <Text key={i} style={{ fontSize: taille, lineHeight: 1.5, textAlign: 'center' }}>{l}</Text>)}

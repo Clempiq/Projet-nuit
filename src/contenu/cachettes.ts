@@ -174,7 +174,7 @@ const PAR_PIECE: Record<Exclude<Piece, 'perso'>, Brut[]> = {
       'Je me déroule sans être un tapis. / Sans moi, au petit coin, quel souci ! / Les momies m’adorent à Halloween : / je suis en rouleau, tu devines ?',
       'Roi du petit coin, je règne sur un trône voisin. / On ne pense à moi que quand il n’y en a plus, enfin… / Je déroule ma vie feuille après feuille : / dans la réserve, l’indice t’accueille.'],
     ['linge', 'le panier à linge', 'LINGE', 'dans le panier à linge', 'Posez la carte sur le dessus du tas.',
-      'Tes habits sales dorment chez moi / avant de tourner dans l’eau qui mousse, tu vois !',
+      'Tes habits sales dorment chez moi / avant leur bain de mousse, et hop là !',
       'Je suis l’hôtel des chaussettes sales, / des t-shirts tachés de chocolat. / Ici personne ne fait d’escale / sans passer après par l’eau qui bat.',
       'On me vise de loin, on me rate souvent. / Le pull du lundi y retrouve le short du dimanche. / Je déborde toujours le même jour, étonnant ! / Retrousse tes manches : fouille où tout penche.'],
     ['balance', 'la balance', 'BALANCE', 'sous la balance', 'Glissez la carte sous le pèse-personne.',
@@ -185,7 +185,7 @@ const PAR_PIECE: Record<Exclude<Piece, 'perso'>, Brut[]> = {
   entree: [
     ['porte', 'la porte d’entrée', 'PORTE', 'derrière la porte d’entrée', 'Scotchez la carte à l’intérieur, à hauteur d’enfant.',
       'Toc, toc, toc ! Qui est là ? / On m’ouvre quand un ami arrive chez toi.',
-      'Je m’ouvre et je me ferme toute la journée. / On me frappe, et je ne suis pas fâchée. / J’ai une poignée, mais je ne serre la main à personne : / viens me voir comme si quelqu’un sonne.',
+      'Je m’ouvre et je me ferme toute la journée. / On me frappe, et je ne suis pas fâchée. / J’ai une poignée, mais je ne serre la main à personne : / cours vers moi, on dirait que ça sonne !',
       'Ouverte, je t’invite. Fermée, je te protège. / J’ai un œil au milieu, mais je ne vois ni pluie ni neige. / On me claque, on me pousse, on me met la clé dedans : / la suite est de mon côté le plus prudent.'],
     ['chaussures', 'les chaussures', 'CHAUSSURES', 'dans une chaussure', 'Glissez la carte dans une botte ou une grande basket.',
       'Gauche et droite, nous allons par deux. / On nous met pour courir, c’est mieux !',
@@ -210,7 +210,7 @@ const PAR_PIECE: Record<Exclude<Piece, 'perso'>, Brut[]> = {
   ],
   garage: [
     ['machine', 'la machine à laver', 'MACHINE', 'sur la machine à laver', 'Scotchez la carte sur le hublot fermé, machine arrêtée.',
-      'Mes habits tournent derrière mon hublot rond. / Ça mousse, ça tourne, et ça sent bon !',
+      'Tes habits tournent derrière mon hublot rond. / Ça mousse, ça tourne, et ça sent bon !',
       'J’ai un hublot, mais je ne suis pas un bateau. / Je fais des vagues avec du savon et de l’eau. / Quand j’essore, je danse et je tremble : / les chaussettes tournent toutes ensemble.',
       'Sous-marin de la maison, hublot sur la mousse, / je fais mille tours sans quitter ma place. / J’avale deux chaussettes, j’en rends une, en douce : / l’indice est collé en face de ma glace.'],
     ['aspirateur', 'l’aspirateur', 'ASPIRATEUR', 'sur l’aspirateur', 'Scotchez la carte sur l’appareil, débranché.',

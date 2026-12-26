@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run pdfs && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
     "images": "tsx --tsconfig tsconfig.json scripts/images.tsx",
+    "vignettes": "tsx --tsconfig tsconfig.json scripts/vignettes.tsx",
     "pdfs": "tsx --tsconfig tsconfig.json scripts/pdfs-gratuits.tsx"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
