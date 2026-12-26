@@ -86,3 +86,4 @@
   .grille-objets { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
   .actions .bouton { flex: 1 1 auto; }
 }
+.ligne-perso input { font-weight: 400; }

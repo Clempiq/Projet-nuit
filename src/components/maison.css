@@ -27,7 +27,8 @@
 @media (max-width: 640px) {
   .etages { margin-inline: 0; }
   .piece.chambre, .piece.cuisine { grid-column: 1 / -1; }
-  .piece.bain, .piece.salon { grid-column: span 6; }
+  .piece.bain, .piece.salon { grid-column: span 6; order: 1; }
+  .piece.cuisine { order: 2; }
   .piece.entree { display: none; }
   .piece .objet { flex-basis: 70px; } .jardin .objet { flex-basis: 64px; }
 }

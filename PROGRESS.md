@@ -11,13 +11,13 @@ Images : Codex sur le Vivobook, dossier ~/farfouillo (récupérées en base64 vi
 
 - [x] Accès vérifiés
 - [x] Étude des pistes et choix
-- [ ] Illustrations (mascotte, 6 thèmes, maison, planches d'objets)
-- [ ] Contenu : cachettes, énigmes 3 niveaux, 6 univers
-- [ ] Moteur : casse-têtes générés + tests
-- [ ] PDF
-- [ ] Interface du créateur
-- [ ] Pages SEO + PDF gratuits prêts à télécharger
-- [ ] Paiement prêt à brancher (Stripe) + pages légales
+- [x] Illustrations vectorielles (Codex indisponible : le compte ChatGPT du Vivobook n’a plus l’outil image)
+- [x] Contenu : cachettes, énigmes 3 niveaux, 6 univers
+- [x] Moteur : casse-têtes générés + tests
+- [x] PDF
+- [x] Interface du créateur
+- [x] Pages SEO + PDF gratuits prêts à télécharger
+- [x] Paiement prêt à brancher (Stripe) + pages légales
 - [ ] Contrôles visuels, mobile, accessibilité
 - [ ] Mise en ligne Vercel
 - [ ] README + LANCEMENT.md
