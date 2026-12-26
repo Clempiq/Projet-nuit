@@ -1,0 +1,20 @@
+---
+import Outil from '../layouts/Outil.astro';
+import OutilInvitation from '../components/OutilInvitation';
+---
+<Outil url="invitation-anniversaire-a-imprimer" titre="Invitation d’anniversaire à imprimer gratuite, au prénom de l’enfant" h1="Invitations d’anniversaire à imprimer" chapo="Choisissez un thème, remplissez trois lignes, imprimez. Quatre cartes par feuille, au prénom de chaque invité si vous voulez."
+  description="Invitations d’anniversaire enfant gratuites à imprimer : pirate, licorne, dinosaure, espace… Personnalisez le prénom, l’âge, la date et l’adresse, puis téléchargez le PDF."
+  questions={[
+    ['C’est gratuit ?', 'Oui, entièrement, et sans inscription. Imprimez autant de cartes que nécessaire.'],
+    ['Que deviennent l’adresse et les prénoms ?', 'Ils restent dans votre navigateur. Le PDF est fabriqué sur votre appareil, rien ne nous est envoyé.'],
+    ['Puis-je laisser des lignes vides ?', 'Oui. Tout ce que vous ne remplissez pas devient une ligne à compléter à la main, pratique si la date n’est pas fixée.'],
+    ['Quel papier utiliser ?', 'Du papier ordinaire convient très bien. Pour des cartes plus rigides, essayez un papier de 160 à 200 g, si votre imprimante l’accepte.'],
+  ]}>
+  <OutilInvitation slot="outil" client:load />
+  <h2 style="margin-top: 0">Quand les distribuer ?</h2>
+  <p>Deux à trois semaines avant la fête. Plus tôt, elles se perdent au fond du cartable. Plus tard, les familles ont déjà prévu autre chose. Demandez une réponse une semaine avant, vous saurez combien de parts couper.</p>
+  <h2>Ce qu’il ne faut pas oublier</h2>
+  <ul><li>L’heure de fin, que les parents cherchent en premier.</li><li>Un numéro de téléphone, pour la réponse et pour les retards.</li><li>Une ligne sur les allergies : « Prévenez-nous si votre enfant ne mange pas de tout. »</li><li>La tenue, s’il y a un déguisement ou un jardin mouillé.</li></ul>
+  <h2>Le même décor pour toute la fête</h2>
+  <p>Les invitations reprennent les personnages de nos <a href="/theme">chasses au trésor</a>. Une invitation pirate, une affiche pirate sur la porte, une chasse pirate dans la maison et un diplôme à la fin : l’après-midi tient tout seul. <a href="/chasse-au-tresor-anniversaire">Voir comment l’organiser</a>.</p>
+</Outil>

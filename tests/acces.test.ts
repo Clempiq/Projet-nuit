@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-// @ts-expect-error fonction Vercel en JavaScript simple
 import handler from '../api/acces.js';
 
 const appeler = async (query: Record<string, string>, method = 'GET') => {

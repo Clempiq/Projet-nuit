@@ -1,0 +1,6 @@
+.voisins { padding-block: 2.4rem 3rem; }
+.voisins h2 { font-size: 1.3rem; }
+.voisins ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: 0; margin: .7rem 0 0; }
+.voisins a { font-weight: 600; display: inline-block; padding: .4rem 0; }
+.tableau-code { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: .4rem; list-style: none; padding: 0 !important; margin: 1rem 0 1.4rem !important; }
+.tableau-code li { border: 2px solid var(--filet); border-radius: 8px; padding: .4rem .6rem; margin: 0; display: flex; justify-content: space-between; align-items: center; font-weight: 700; min-height: 44px; }

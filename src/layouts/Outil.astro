@@ -1,0 +1,23 @@
+---
+import Page from './Page.astro';
+import Appel from '../components/Appel.astro';
+import { OUTILS } from '../contenu/outils';
+import '../styles/outil.css';
+interface Props { titre: string; description: string; h1: string; chapo: string; url: string; questions?: [string, string][] }
+const { titre, description, h1, chapo, url, questions = [] } = Astro.props;
+const adresse = new URL(url, Astro.site).href;
+const donnees: object[] = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url: adresse, applicationCategory: 'EducationalApplication', operatingSystem: 'Web', inLanguage: 'fr', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+if (questions.length) donnees.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+---
+<Page titre={`${titre} | Farfouillo`} description={description} donnees={donnees}>
+  <div class="cadre">
+    <p class="fil"><a href="/">Accueil</a> › <a href="/jeux-a-imprimer">Jeux à imprimer</a> › {OUTILS.find((o) => o.url === url)?.nom}</p>
+    <div style="padding-block: 1.4rem 2.2rem; max-width: 800px"><h1>{h1}</h1><p class="chapo" style="margin: 1rem 0 0">{chapo}</p></div>
+    <slot name="outil" />
+  </div>
+  <article class="etroit section article"><slot />
+    {questions.length > 0 && <><h2>Questions fréquentes</h2>{questions.map(([q, a]) => <details class="question"><summary>{q}</summary><p>{a}</p></details>)}</>}
+  </article>
+  <Appel titre="Et si ça faisait partie d’une chasse au trésor ?" texte="Codes, labyrinthes et mots mêlés deviennent des étapes dans votre maison. Farfouillo s’occupe de tout relier." />
+  <nav class="cadre voisins" aria-label="Autres jeux à imprimer"><h2>D’autres idées à imprimer</h2><ul>{OUTILS.filter((o) => o.url !== url).map((o) => <li><a href={`/${o.url}`}>{o.nom}</a></li>)}</ul></nav>
+</Page>

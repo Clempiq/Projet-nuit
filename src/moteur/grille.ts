@@ -20,7 +20,7 @@ export function creerGrille(r: Alea, mots: string[], niveau: Sens): GrilleLibre 
   if (!liste.length) return null;
   const lettres = liste.reduce((n, m) => n + m.length, 0);
   const depart = Math.max(8, ...liste.map((m) => m.length), Math.ceil(Math.sqrt(lettres * 1.65)));
-  for (let n = depart; n <= 24; n++) for (let essai = 0; essai < 40; essai++) {
+  for (let n = depart; n <= depart + 6; n++) for (let essai = 0; essai < 40; essai++) {
     const g: (string | null)[][] = Array.from({ length: n }, () => new Array(n).fill(null));
     const cases: [number, number][][] = [];
     let ok = true;
@@ -38,11 +38,11 @@ export function creerGrille(r: Alea, mots: string[], niveau: Sens): GrilleLibre 
     }
     if (!ok) continue;
     const mots2 = cases.map((c) => c.map(([a, b]) => g[b][a]).join(''));
-    for (let k = 0; k < 20; k++) {
+    for (let k = 0; k < 40; k++) {
       const pleine = g.map((l) => l.map((c) => c ?? choix(r, [...'EEEEAAAIIOOUUSSSRRRTTTNNNLLLDDMMPPCCBFGHVQJ'])));
       // Un mot de la liste contenu dans un autre apparaît forcément deux fois : on ne compte que les doublons fortuits
       const attendu = (m: string) => mots2.reduce((s, x) => s + (x.split(m).length - 1), 0);
-      if (propre(pleine, liste) && mots2.every((m) => trouver(pleine, m).length <= attendu(m) * ([...m].reverse().join('') === m ? 2 : 1)))
+      if (propre(pleine, liste) && mots2.every((m) => m.length < 4 || trouver(pleine, m).length <= attendu(m) * ([...m].reverse().join('') === m ? 2 : 1)))
         return { grille: pleine, mots: mots2, cases };
     }
   }

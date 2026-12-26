@@ -1,0 +1,21 @@
+---
+import Outil from '../layouts/Outil.astro';
+import OutilMots from '../components/OutilMots';
+---
+<Outil url="generateur-mots-meles" titre="Générateur de mots mêlés gratuit, à imprimer en PDF" h1="Générateur de mots mêlés" chapo="Tapez vos mots, la grille se dessine toute seule. Vous repartez avec un PDF propre et sa solution."
+  description="Créez une grille de mots mêlés avec vos propres mots : trois niveaux de difficulté, solution incluse, PDF gratuit à imprimer, sans inscription."
+  questions={[
+    ['Combien de mots puis-je mettre ?', 'Jusqu’à trente mots, de deux à dix-huit lettres. La grille s’agrandit toute seule pour les accueillir. Pour des enfants, dix à quinze mots suffisent largement.'],
+    ['Pourquoi mes accents ont-ils disparu ?', 'Les mots mêlés s’écrivent traditionnellement en capitales sans accent. « Forêt » devient FORET, et « arc-en-ciel » devient ARCENCIEL.'],
+    ['Puis-je les utiliser en classe ?', 'Oui, imprimez-en autant que vous voulez pour vos élèves. Seule la revente n’est pas autorisée.'],
+    ['Mes mots sont-ils enregistrés ?', 'Non. La grille est fabriquée dans votre navigateur et rien n’est envoyé.'],
+  ]}>
+  <OutilMots slot="outil" client:load />
+  <h2 style="margin-top: 0">Choisir la bonne difficulté</h2>
+  <p>En <strong>facile</strong>, les mots se lisent de gauche à droite ou de haut en bas. C’est le bon réglage pour un enfant qui apprend à lire, à partir de six ans environ.</p>
+  <p>En <strong>moyen</strong>, les diagonales s’ajoutent. En <strong>difficile</strong>, les mots se lisent aussi à l’envers, et même les adultes ralentissent.</p>
+  <h2>Des idées de listes</h2>
+  <ul><li><strong>Les mots de la dictée</strong> : chercher un mot lettre par lettre aide à en retenir l’orthographe.</li><li><strong>Les prénoms des invités</strong>, à poser sur la table d’anniversaire.</li><li><strong>Le vocabulaire d’une langue étrangère</strong>, avec la traduction donnée à l’oral.</li><li><strong>Les plats du menu</strong>, pour occuper les enfants au restaurant ou à un mariage.</li></ul>
+  <h2>Cacher un message dans la grille</h2>
+  <p>Dans une chasse au trésor, on peut aller plus loin : une fois tous les mots barrés, les lettres qui restent forment une phrase. C’est ainsi que Farfouillo cache « sous le canapé » au milieu d’une grille de pirates. Vous trouverez ces grilles dans <a href="/creer">le créateur de chasses</a>, au niveau 7-9 ans et au-delà.</p>
+</Outil>

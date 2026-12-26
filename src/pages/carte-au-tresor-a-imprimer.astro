@@ -1,0 +1,19 @@
+---
+import Outil from '../layouts/Outil.astro';
+import OutilCarte from '../components/OutilCarte';
+---
+<Outil url="carte-au-tresor-a-imprimer" titre="Carte au trésor à imprimer gratuite (ou vierge, à dessiner)" h1="Une carte au trésor à imprimer" chapo="Une île, un sentier en pointillés, une croix rouge. Chaque clic dessine un nouveau monde, et vous choisissez son nom."
+  description="Carte au trésor à imprimer gratuitement en PDF : une île unique avec chemin et croix rouge, au nom de votre enfant, ou une carte vierge à dessiner soi-même."
+  questions={[
+    ['Comment vieillir la carte ?', 'Froissez-la, passez un sachet de thé noir humide dessus, puis laissez sécher à plat. Déchirez les bords à la main plutôt que de les brûler : l’effet est le même, sans le risque.'],
+    ['Peut-on imprimer en noir et blanc ?', 'Oui, les contours restent bien lisibles. La version vierge est d’ailleurs faite pour être coloriée.'],
+    ['La carte peut-elle montrer ma maison ?', 'Pas celle-ci, qui dessine une île imaginaire. Pour jouer avec vos vraies cachettes, passez par le créateur de chasses au trésor.'],
+  ]}>
+  <OutilCarte slot="outil" client:load />
+  <h2 style="margin-top: 0">Trois façons de jouer avec</h2>
+  <p><strong>En décor.</strong> Accrochez-la à la porte ou roulez-la avec un ruban pour ouvrir la fête. Les enfants entrent dans l’histoire avant même la première énigme.</p>
+  <p><strong>En puzzle.</strong> Coupez la carte en autant de morceaux qu’il y a d’étapes. Chaque énigme résolue donne un morceau. À la fin, au dos de la carte reconstituée, les enfants lisent la dernière cachette.</p>
+  <p><strong>En atelier dessin.</strong> Imprimez la version vierge et laissez-les inventer : un volcan, une forêt de sucettes, un pont gardé par un crabe. Comptez une bonne demi-heure de calme.</p>
+  <h2>Inventer la légende</h2>
+  <p>Demandez à l’enfant de raconter le voyage en suivant le sentier : où débarque-t-on, qui rencontre-t-on près de la grotte, pourquoi le trésor est-il caché là ? Écrivez ses réponses sous la carte. Vous tenez votre histoire du soir.</p>
+</Outil>

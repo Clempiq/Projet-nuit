@@ -23,11 +23,11 @@ Images : Codex sur le Vivobook, dossier ~/farfouillo (récupérées en base64 vi
 - [ ] README + LANCEMENT.md
 
 ## Phase 2 : outils gratuits pour attirer du trafic (volumes FR/mois, difficulté)
-- [ ] /devinettes-enfants : « devinette enfant » 6600 (14)
-- [ ] /invitation-anniversaire-a-imprimer : 4400 (31) + gratuite 1000 (26)
-- [ ] /message-code-secret : « code césar » 3600 (25), « message codé » 880, « alphabet codé » 590
-- [ ] /generateur-mots-meles : 1000 (8) + 1000 (17)
-- [ ] /labyrinthe-a-imprimer : 1000 (19)
-- [ ] /carte-au-tresor-a-imprimer : 590 (9)
+- [x] /devinettes-enfants : « devinette enfant » 6600 (14)
+- [x] /invitation-anniversaire-a-imprimer : 4400 (31) + gratuite 1000 (26)
+- [x] /message-code-secret : « code césar » 3600 (25), « message codé » 880, « alphabet codé » 590
+- [x] /generateur-mots-meles : 1000 (8) + 1000 (17)
+- [x] /labyrinthe-a-imprimer : 1000 (19)
+- [x] /carte-au-tresor-a-imprimer : 590 (9)
 Etsy écarté : depuis oct. 2026, guides générés par IA interdits et vraie photo exigée.
 Vercel : la création de projet est refusée au connecteur (403), Clem doit importer le dépôt lui-même.

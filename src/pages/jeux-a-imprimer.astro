@@ -1,0 +1,18 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+import { OUTILS } from '../contenu/outils';
+---
+<Page titre="Jeux à imprimer gratuits pour enfants : labyrinthes, mots mêlés, codes… | Farfouillo" description="Des jeux gratuits à imprimer pour enfants : labyrinthes, mots mêlés personnalisés, messages codés, cartes au trésor, devinettes et invitations d’anniversaire.">
+  <div class="cadre section">
+    <h1>Jeux à imprimer</h1>
+    <p class="chapo" style="max-width: 58ch; margin-top: 1rem">Pour un jour de pluie, un long trajet ou une fin d’après-midi trop longue. Tout est gratuit, personnalisable, et prêt en une minute.</p>
+    <ul>{OUTILS.map((o) => <li><a href={`/${o.url}`}><img src={`/images/outils/${o.dessin}.webp`} alt="" width="640" height="420" loading="lazy" /><h2>{o.nom}</h2><p>{o.accroche}</p></a></li>)}</ul>
+  </div>
+  <Appel titre="Le plus grand jeu de la maison" texte="C’est la maison elle-même. Transformez-la en chasse au trésor pour l’après-midi." />
+</Page>
+<style>
+  ul { list-style: none; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2.2rem 1.8rem; } li { margin: 0; }
+  a { text-decoration: none; display: block; } a:hover { color: inherit; } a:hover h2 { text-decoration: underline; text-decoration-color: var(--tomate); }
+  img { width: 100%; height: auto; border: var(--trait) solid var(--encre); border-radius: var(--r); margin-bottom: .9rem; } h2 { font-size: 1.45rem; } p { margin: .3rem 0 0; }
+</style>
