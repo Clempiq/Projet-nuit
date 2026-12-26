@@ -169,3 +169,13 @@ describe('outils gratuits', () => {
     }
   });
 });
+describe('photos', () => {
+  const photo = { image: 'data:image/jpeg;base64,AAAA', ratio: 1.5 };
+  it('la photo devient l’énigme, reste après rechargement et ne part pas dans le lien', () => {
+    const reg = { ...reglagesParDefaut(), cachettes: ['frigo', 'lit'], tresor: 'canape', formule: 'grande' as const, retouches: { '0-lit': { photo } } };
+    expect(creerChasse(reg).parcours[0].cartes.find((c) => c.cible.id === 'lit')!.enigme.type).toBe('photo');
+    expect(assainir(JSON.parse(JSON.stringify(reg)))!.retouches['0-lit'].photo).toEqual(photo);
+    expect(JSON.stringify(depuisLien(versLien(reg)))).not.toContain('base64');
+    expect(assainir({ ...reg, retouches: { '0-lit': { photo: { image: 'https://pirate.example/x.jpg', ratio: 1 } } } })!.retouches['0-lit'].photo).toBeUndefined();
+  });
+});

@@ -11,6 +11,7 @@ export type Enigme =
   | { type: 'libre'; lignes: string[] }
   | { type: 'morceaux'; dessin: string; cols: number; rangs: number; ordre: number[] }
   | { type: 'ombre'; dessin: string }
+  | { type: 'photo'; image: string; ratio: number; cols: number; rangs: number; ordre: number[] }
   | { type: 'labyrinthe'; laby: Labyrinthe; sorties: { id: string; nom: string }[]; bonne: number }
   | { type: 'symboles'; code: number[][]; table: { lettre: string; symbole: number }[] }
   | { type: 'anagramme'; groupes: string[] }
@@ -302,7 +303,7 @@ export const creerMorse = (message: string): Enigme => ({
 /** Renvoie les lettres de la réponse, ou l'identifiant de cachette pour les énigmes en images. */
 export function resoudre(e: Enigme): string | null {
   switch (e.type) {
-    case 'devinette': case 'libre': return null;
+    case 'devinette': case 'libre': case 'photo': return null;
     case 'morceaux': case 'ombre': return e.dessin;
     case 'labyrinthe': {
       const z = atteignables(e.laby, e.laby.entree);

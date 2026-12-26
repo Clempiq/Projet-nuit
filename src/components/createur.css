@@ -87,3 +87,5 @@
   .actions .bouton { flex: 1 1 auto; }
 }
 .ligne-perso input { font-weight: 400; }
+.outils .photo { cursor: pointer; }
+.outils .photo:focus-within { outline: 3px solid var(--tomate); outline-offset: 3px; border-radius: 6px; }

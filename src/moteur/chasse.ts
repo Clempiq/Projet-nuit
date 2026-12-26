@@ -9,7 +9,9 @@ import {
 import { lettres, typo } from './texte';
 
 export interface CachettePerso { id: string; nom: string; ou: string }
-export interface Retouche { tour?: number; texte?: string }
+export interface Photo { image: string; ratio: number }
+/** Une photo (JPEG réduit) reste sur l'appareil : elle ne voyage jamais dans le lien de partage. */
+export interface Retouche { tour?: number; texte?: string; photo?: Photo }
 
 export interface Reglages {
   prenom: string;
@@ -24,6 +26,8 @@ export interface Reglages {
   invites: string[];
   fete: { date: string; heure: string; lieu: string; reponse: string };
   retouches: Record<string, Retouche>;
+  /** Aplats blancs pour ménager l'imprimante */
+  eco: boolean;
 }
 
 export interface Carte {
@@ -55,7 +59,7 @@ export const LIMITES = {
 export const reglagesParDefaut = (): Reglages => ({
   prenom: '', niveau: 'moyens', univers: 'pirates',
   cachettes: [], perso: [], tresor: '', equipes: 1, graine: 1, formule: 'petite',
-  invites: [], fete: { date: '', heure: '', lieu: '', reponse: '' }, retouches: {},
+  invites: [], fete: { date: '', heure: '', lieu: '', reponse: '' }, retouches: {}, eco: false,
 });
 
 const DANS_PIECE: Record<string, string> = {
@@ -115,6 +119,14 @@ function possible(t: TypeEnigme, c: Cachette, niveau: Niveau): boolean {
     case 'calcul': return lettres(c.mot).length <= (niveau === 'moyens' ? 10 : 13);
     default: return n >= 2;
   }
+}
+
+/** Photo d'une vraie cachette, coupée en six et mélangée */
+export function creerPhoto(r: Alea, p: Photo): Enigme {
+  const [cols, rangs] = p.ratio >= 1 ? [3, 2] : [2, 3];
+  let ordre = melanger(r, [0, 1, 2, 3, 4, 5]);
+  while (ordre.filter((v, i) => v === i).length > 1) ordre = melanger(r, ordre);
+  return { type: 'photo', image: p.image, ratio: p.ratio, cols, rangs, ordre };
 }
 
 const court = (c: Cachette, max: number) => (lettres(c.ou).length <= max ? c.ou : c.mot);
@@ -206,6 +218,7 @@ export function creerChasse(reglages: Reglages): Chasse {
       }
       let enigme: Enigme | null = null;
       if (ret.texte?.trim()) enigme = { type: 'libre', lignes: ret.texte.trim().split('\n').map(typo) };
+      else if (ret.photo) enigme = creerPhoto(ra, ret.photo);
       for (let k = 0; k < base.length && !enigme; k++) enigme = creerEnigme(base[(tour + k) % base.length], cible, ra, reglages, leurres);
       enigme ??= creerEnigme('labyrinthe', cible, ra, reglages, leurres)!;
       precedent = enigme.type;
@@ -230,7 +243,7 @@ export function creerChasse(reglages: Reglages): Chasse {
 
 /* Partage par lien : les réglages voyagent dans l'adresse, jamais sur un serveur. */
 export function versLien(r: Reglages): string {
-  const octets = new TextEncoder().encode(JSON.stringify(r));
+  const octets = new TextEncoder().encode(JSON.stringify({ ...r, retouches: Object.fromEntries(Object.entries(r.retouches).map(([k, { photo: _, ...v }]) => [k, v])) }));
   let s = '';
   octets.forEach((o) => (s += String.fromCharCode(o)));
   return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -258,7 +271,8 @@ export function assainir(x: unknown): Reglages | null {
   if (o.retouches && typeof o.retouches === 'object')
     for (const [k, v] of Object.entries(o.retouches as Record<string, Retouche>).slice(0, 40))
       if (/^[01]-[\w-]+$/.test(k) && v) retouches[k] = {
-        tour: Number.isInteger(v.tour) ? Math.min(999, Math.max(0, v.tour!)) : 0, texte: txt(v.texte, 400) || undefined };
+        tour: Number.isInteger(v.tour) ? Math.min(999, Math.max(0, v.tour!)) : 0, texte: txt(v.texte, 400) || undefined,
+        ...(photoValide(v.photo) ? { photo: { image: v.photo.image, ratio: v.photo.ratio } } : {}) };
   return {
     prenom: txt(o.prenom, 24),
     niveau: ['petits', 'moyens', 'grands'].includes(o.niveau as string) ? (o.niveau as Niveau) : d.niveau,
@@ -270,9 +284,13 @@ export function assainir(x: unknown): Reglages | null {
     formule: o.formule === 'grande' ? 'grande' : 'petite',
     invites: (Array.isArray(o.invites) ? o.invites : []).map((i) => txt(i, 24)).filter(Boolean).slice(0, 20),
     fete: { date: txt(fete.date, 40), heure: txt(fete.heure, 40), lieu: txt(fete.lieu, 120), reponse: txt(fete.reponse, 80) },
-    retouches,
+    retouches, eco: o.eco === true,
   };
 }
+
+const photoValide = (p: unknown): p is Photo => !!p && typeof p === 'object'
+  && typeof (p as Photo).image === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test((p as Photo).image) && (p as Photo).image.length < 600_000
+  && Number.isFinite((p as Photo).ratio) && (p as Photo).ratio > 0.2 && (p as Photo).ratio < 5;
 
 /** Sélection équilibrée pour démarrer sans réfléchir */
 export function suggerer(graine: number, n: number, pieces: string[]): { cachettes: string[]; tresor: string } {

@@ -1,4 +1,4 @@
-import { Circle, Path, Rect, Svg, Text, View } from '@react-pdf/renderer';
+import { Circle, Image, Path, Rect, Svg, Text, View } from '@react-pdf/renderer';
 import type { Niveau } from '../contenu/types';
 import { type Encre } from '../dessins/outils';
 import { OBJETS } from '../dessins/objets';
@@ -74,6 +74,27 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
                 return (
                   <View key={x} style={{ width: t, height: haut, overflow: 'hidden', borderWidth: 0.8, borderColor: '#9AA3C2', borderStyle: 'dashed' }}>
                     <DessinPdf dessin={OBJETS[e.dessin]} taille={t} hauteur={haut} cadre={`${ox} ${oy} ${pas} ${h}`} />
+                  </View>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+      );
+    }
+    case 'photo': {
+      const H = 218, W = Math.min(H * e.ratio, 400), h = W / e.ratio;
+      const pw = W / e.cols, ph = h / e.rangs;
+      return (
+        <View style={{ alignItems: 'center' }}>
+          <Consigne>Une photo en morceaux ! Découpez, assemblez… et reconnaissez l’endroit.</Consigne>
+          {Array.from({ length: e.rangs }, (_, y) => (
+            <View key={y} style={{ flexDirection: 'row' }}>
+              {Array.from({ length: e.cols }, (_, x) => {
+                const n = e.ordre[y * e.cols + x];
+                return (
+                  <View key={x} style={{ width: pw, height: ph, overflow: 'hidden', position: 'relative', borderWidth: 1, borderColor: '#fff' }}>
+                    <Image src={e.image} style={{ position: 'absolute', left: -(n % e.cols) * pw, top: -Math.floor(n / e.cols) * ph, width: W, height: h }} />
                   </View>
                 );
               })}

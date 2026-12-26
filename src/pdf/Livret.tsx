@@ -26,7 +26,7 @@ const CONSEIL = {
 export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLivret }) {
   const { reglages: r, parcours } = chasse;
   const u = universParId.get(r.univers)!;
-  const [t1, t2] = TEINTES[r.univers];
+  const [t1, t2]: [Encre, Encre] = r.eco ? ['papier', 'papier'] : TEINTES[r.univers];
   const prenom = r.prenom.trim() || POINTILLES;
   const t = (x: string) => typo(x.replaceAll('{prenom}', prenom));
   const cartes: { p: Parcours; c: Carte }[] = parcours.flatMap((p) => p.cartes.map((c) => ({ p, c })));
@@ -36,6 +36,8 @@ export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLi
     ...cartes.map(({ p, c }) => <CartePdf key={c.cle} c={c} p={p} teinte={teinte(p)} chasse={chasse} />),
     <CarteFinale key="fin" lignes={u.fin.map(t)} teinte={t1} chasse={chasse} />,
   ];
+  // Une demi-page libre devient une planche d'étiquettes pour le trésor
+  if (blocs.length % 2) blocs.push(<Etiquettes key="etiquettes" chasse={chasse} teintes={[t1, t2]} />);
   const E = EMBLEMES[r.univers];
 
   return (
@@ -177,6 +179,21 @@ function CarteFinale({ lignes, teinte, chasse }: { lignes: string[]; teinte: Enc
         <Text style={[s.titre, { fontSize: 33, marginBottom: 12, lineHeight: 1.12 }]}>{lignes[0]}</Text>
         <Text style={{ fontSize: 15, lineHeight: 1.5 }}>{lignes[1]}</Text>
       </View>
+    </View>
+  );
+}
+
+function Etiquettes({ chasse, teintes }: { chasse: Chasse; teintes: [Encre, Encre] }) {
+  const E = EMBLEMES[chasse.reglages.univers];
+  const textes = ['Trésor secret. Défense d’ouvrir avant la fin !', 'Réservé aux aventuriers', 'À partager entre tous', 'Bravo, vous avez réussi !'];
+  return (
+    <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'space-between', justifyContent: 'space-between' }}>
+      {textes.map((x, i) => (
+        <View key={x} style={{ width: '48.6%', height: '48%', borderWidth: 2, borderColor: K.encre, borderRadius: 14, backgroundColor: K[teintes[i % 3 ? 1 : 0]], flexDirection: 'row', alignItems: 'center', padding: 16 }}>
+          <DessinPdf dessin={i % 2 ? E.motifs[i > 1 ? 1 : 0] : E.tresor} taille={72} />
+          <Text style={[s.titre, { flex: 1, fontSize: 18, lineHeight: 1.2, paddingLeft: 14 }]}>{typo(x)}</Text>
+        </View>
+      ))}
     </View>
   );
 }

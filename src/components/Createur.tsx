@@ -8,7 +8,7 @@ import { CADRE_MASCOTTE, mascotte } from '../dessins/mascotte';
 import { OBJETS } from '../dessins/objets';
 import type { TypeEnigme } from '../moteur/casse-tetes';
 import {
-  assainir, cachetteDe, creerChasse, depuisLien, LIMITES, reglagesParDefaut, suggerer, versLien, type Carte, type Reglages,
+  assainir, cachetteDe, creerChasse, depuisLien, LIMITES, reglagesParDefaut, suggerer, versLien, type Carte, type Photo, type Reglages,
 } from '../moteur/chasse';
 import { capitales, lettres, typo } from '../moteur/texte';
 import { lireAcces } from './acces';
@@ -29,8 +29,18 @@ const IDEES_TRESOR = ['jouets', 'machine', 'armoire', 'lit', 'baignoire', 'valis
 const NOM_TYPE: Record<TypeEnigme, string> = {
   devinette: 'Devinette', libre: 'Votre énigme', morceaux: 'Image à reconstituer', ombre: 'Ombre mystère', labyrinthe: 'Labyrinthe',
   symboles: 'Code secret', anagramme: 'Lettres mélangées', miroir: 'Écriture miroir', voyelles: 'Voyelles envolées', motsmeles: 'Mots mêlés',
-  calcul: 'Calcul codé', bataille: 'Bataille navale', cesar: 'Code de César', morse: 'Message en morse',
+  photo: 'Votre photo en puzzle', calcul: 'Calcul codé', bataille: 'Bataille navale', cesar: 'Code de César', morse: 'Message en morse',
 };
+/** Réduit la photo sur l'appareil avant de l'utiliser */
+async function lirePhoto(f: File): Promise<Photo> {
+  const img = await createImageBitmap(f, { imageOrientation: 'from-image' });
+  const k = Math.min(1, 900 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+  img.close();
+  return { image: c.toDataURL('image/jpeg', 0.78), ratio: c.width / c.height };
+}
 const graineNeuve = () => 1 + Math.floor(Math.random() * 1e8);
 const sansArticle = (n: string) => { const x = n.replace(/^(l’|le |la |les |un |une |ton )/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
 
@@ -240,6 +250,7 @@ function Imprimer({ r, maj, titre, acces }: Props) {
   const [diplomes, setDiplomes] = useState(true);
   const [invitations, setInvitations] = useState(false);
   const [copie, setCopie] = useState('');
+  const [souci, setSouci] = useState<string | null>(null);
   const p = chasse.parcours[Math.min(equipe, chasse.parcours.length - 1)];
   const u = UNIVERS.find((x) => x.id === r.univers)!;
   const prenom = r.prenom.trim();
@@ -248,11 +259,16 @@ function Imprimer({ r, maj, titre, acces }: Props) {
   const fabriquer = useCallback(async () => (await import('../pdf/fabriquer')).fabriquer(chasse, { diplomes: avecDiplomes, invitations: avecInvitations, site: location.origin }), [chasse, avecDiplomes, avecInvitations]);
 
   const relancer = (c: Carte) => maj({ retouches: { ...r.retouches, [c.cle]: { tour: (r.retouches[c.cle]?.tour ?? 0) + 1 } } });
+  const poserPhoto = async (c: Carte, f: File | undefined) => {
+    if (!f) return;
+    try { const photo = await lirePhoto(f); setSouci(null); maj({ retouches: { ...r.retouches, [c.cle]: { photo } } }); }
+    catch { setSouci(c.cle); }
+  };
   const partager = async () => {
     const url = `${location.origin}/creer#${versLien(r)}`;
     try {
       if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: 'Notre chasse au trésor', url });
-      else { await navigator.clipboard.writeText(url); setCopie('Lien copié. Il contient toute la chasse, réponses comprises.'); }
+      else { await navigator.clipboard.writeText(url); setCopie(`Lien copié. Il contient toute la chasse, réponses comprises.${Object.values(r.retouches).some((x) => x.photo) ? ' Vos photos, elles, restent sur cet appareil.' : ''}`); }
     } catch (e) { if ((e as Error).name !== 'AbortError') setCopie('Ce navigateur a refusé la copie du lien.'); }
   };
 
@@ -284,6 +300,9 @@ function Imprimer({ r, maj, titre, acces }: Props) {
                       <div className="outils">
                         <button type="button" className="lien" onClick={() => relancer(c)}>Changer l’énigme</button>
                         <button type="button" className="lien" onClick={() => setEdition(c.cle)}>Écrire la mienne</button>
+                        {acces && <label className="lien photo">{e.type === 'photo' ? 'Changer la photo' : 'Utiliser une photo'}
+                          <input type="file" accept="image/*" className="invisible" onChange={(ev) => { void poserPhoto(c, ev.target.files?.[0]); ev.target.value = ''; }} /></label>}
+                        {souci === c.cle && <p className="petit" role="alert" style={{ margin: 0, color: 'var(--tomate-texte)', width: '100%' }}>Cette image n’a pas pu être lue. Essayez une photo au format JPEG ou PNG.</p>}
                       </div>
                     )}
                   </div>
@@ -297,6 +316,7 @@ function Imprimer({ r, maj, titre, acces }: Props) {
           <p className="doux">L’affiche, la lettre à lire, le carnet des parents avec les réponses, toutes les cartes et celle du trésor. En plus, si vous voulez :</p>
           <label className="bascule"><input type="checkbox" checked={acces && diplomes} disabled={!acces} onChange={(e) => setDiplomes(e.target.checked)} /><span>Les diplômes<span>Un par enfant, au prénom de chacun.</span></span></label>
           <label className="bascule"><input type="checkbox" checked={acces && invitations} disabled={!acces} onChange={(e) => setInvitations(e.target.checked)} /><span>Les invitations<span>Quatre par feuille, assorties au thème.</span></span></label>
+          <label className="bascule"><input type="checkbox" checked={r.eco} onChange={(e) => maj({ eco: e.target.checked })} /><span>Économie d’encre<span>Les grands fonds colorés deviennent blancs. Parfait en noir et blanc.</span></span></label>
           {acces && (diplomes || invitations) && <Invites r={r} maj={maj} />}
           {acces && invitations && (
             <div className="fete">

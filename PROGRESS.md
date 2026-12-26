@@ -18,9 +18,9 @@ Images : Codex sur le Vivobook, dossier ~/farfouillo (récupérées en base64 vi
 - [x] Interface du créateur
 - [x] Pages SEO + PDF gratuits prêts à télécharger
 - [x] Paiement prêt à brancher (Stripe) + pages légales
-- [ ] Contrôles visuels, mobile, accessibilité
-- [ ] Mise en ligne Vercel
-- [ ] README + LANCEMENT.md
+- [x] Contrôles visuels, mobile, accessibilité (axe : 0 défaut)
+- [ ] Mise en ligne Vercel : BLOQUÉ, à faire par Clem (voir LANCEMENT.md)
+- [x] README + LANCEMENT.md
 
 ## Phase 2 : outils gratuits pour attirer du trafic (volumes FR/mois, difficulté)
 - [x] /devinettes-enfants : « devinette enfant » 6600 (14)
