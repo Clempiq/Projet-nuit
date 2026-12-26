@@ -1,4 +1,23 @@
-# Suivi du projet de la nuit
+# Projet de la nuit : Farfouillo
+
+Générateur de chasses au trésor à imprimer, adaptées aux cachettes de la maison.
+Le parent choisit âge, thème et cachettes, le site fabrique un PDF complet. Tout se passe dans le navigateur.
+
+Pourquoi : « chasse au trésor gratuite à imprimer pdf » 1600 recherches/mois (KD 21), variantes par âge 260 à 480 (KD 7 à 26),
+« énigme chasse au trésor à imprimer gratuit » 880 (KD 15). Concurrents : kits figés à 15 €, aucun n'adapte les cachettes.
+
+Pile : Astro + React + TypeScript, PDF avec @react-pdf/renderer, déploiement Vercel. Pas de base de données.
+Images : Codex sur le Vivobook, dossier ~/farfouillo (récupérées en base64 via _save_result_to_file).
 
 - [x] Accès vérifiés
-- [ ] Étude des pistes et choix
+- [x] Étude des pistes et choix
+- [ ] Illustrations (mascotte, 6 thèmes, maison, planches d'objets)
+- [ ] Contenu : cachettes, énigmes 3 niveaux, 6 univers
+- [ ] Moteur : casse-têtes générés + tests
+- [ ] PDF
+- [ ] Interface du créateur
+- [ ] Pages SEO + PDF gratuits prêts à télécharger
+- [ ] Paiement prêt à brancher (Stripe) + pages légales
+- [ ] Contrôles visuels, mobile, accessibilité
+- [ ] Mise en ligne Vercel
+- [ ] README + LANCEMENT.md
