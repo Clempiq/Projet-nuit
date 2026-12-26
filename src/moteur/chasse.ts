@@ -57,7 +57,7 @@ export const reglagesParDefaut = (): Reglages => ({
 
 const DANS_PIECE: Record<string, string> = {
   cuisine: 'dans la cuisine', salon: 'dans le salon', chambre: 'dans une chambre', bain: 'dans la salle de bain ou les toilettes',
-  entree: 'du côté de l’entrée', garage: 'dans le garage ou un placard', jardin: 'dehors',
+  entree: 'du côté de l’entrée', garage: 'du côté de la buanderie ou du garage', jardin: 'dehors',
 };
 
 const TYPES: Record<Reglages['formule'], Record<Niveau, TypeEnigme[]>> = {
@@ -134,7 +134,7 @@ export function creerEnigme(t: TypeEnigme, c: Cachette, r: Alea, reg: Reglages, 
       if (autres.length < nb - 1) return null;
       const s = [...autres];
       s.splice(bonne, 0, c);
-      const [w, h] = reg.niveau === 'petits' ? [9, 7] : reg.niveau === 'moyens' ? [15, 11] : [21, 15];
+      const [w, h] = reg.niveau === 'petits' ? [12, 6] : reg.niveau === 'moyens' ? [20, 9] : [28, 12];
       return { type: 'labyrinthe', laby: creerLabyrinthe(r, w, h, nb, bonne), sorties: s.map(({ id, nom }) => ({ id, nom })), bonne };
     }
     case 'symboles': return creerSymboles(r, dur ? court(c, 22) : court(c, 14));
@@ -215,8 +215,8 @@ export function creerChasse(reglages: Reglages): Chasse {
         enigme,
         defi: !derniere && i % 2 === 1 ? typo(defis[Math.floor(i / 2) % defis.length]) : null,
         coupDePouce: typo(cible.piece === 'perso'
-          ? `Le nom de la cachette commence par « ${cible.mot[0] ?? '?'} ».`
-          : `C’est ${DANS_PIECE[cible.piece]}, et le mot commence par « ${cible.mot[0]} ».`),
+          ? `ça commence par « ${cible.mot[0] ?? '?'} ».`
+          : `c’est ${DANS_PIECE[cible.piece]}, ça commence par « ${cible.mot[0]} ».`),
       };
     });
     parcours.push({ nom: reglages.equipes === 2 ? u.equipes[e] : '', indice: e as 0 | 1, cartes });

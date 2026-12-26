@@ -284,7 +284,7 @@ export const PIECES: { id: Piece; nom: string }[] = [
   { id: 'chambre', nom: 'Chambre' },
   { id: 'bain', nom: 'Salle de bain' },
   { id: 'entree', nom: 'Entrée' },
-  { id: 'garage', nom: 'Garage et placards' },
+  { id: 'garage', nom: 'Buanderie, garage' },
   { id: 'jardin', nom: 'Dehors' },
 ];
 

@@ -39,7 +39,7 @@ export const OBJETS: Record<string, Dessin> = {
   lavabo: [b('ciel', 'M42 56H58L62 92H38Z'), b('papier', 'M12 40H88Q88 66 62 66H38Q12 66 12 40Z'), b('ciel', E(50, 40, 38, 7)), l('M50 38V20Q50 12 58 12H62V18', 5), b('tomate', C(34, 32, 4)), b('soleil', C(66, 32, 4))],
   dents: [l('M42 44L34 10', 5), l('M58 44L68 12', 5), b('tomate', 'M28 10L38 7L41 20L31 23Z'), b('menthe', 'M64 8L74 11L70 25L60 22Z'), b('ciel', 'M28 42H72L67 88Q66 92 62 92H38Q34 92 33 88Z'), f('papier', 'M31 56H69L68 66H32Z'), l('M28 42H72L67 88Q66 92 62 92H38Q34 92 33 88Z')],
   serviette: [l('M10 16H90', 5), l('M10 10V22M90 10V22', 4), b('menthe', 'M26 16H74V80H26Z'), f('papier', 'M26 58H74V63H26ZM26 68H74V73H26Z'), l('M26 16H74V80H26ZM30 80V87M38 80V87M46 80V87M54 80V87M62 80V87M70 80V87')],
-  papier: [b('papier', 'M58 30H84V88L78 84L71 88L64 84L58 88Z'), b('papier', C(42, 46, 32)), b('ciel', C(42, 46, 11)), l('M42 24Q64 24 64 46'), l('M64 44H84M64 60H84')],
+  papier: [b('papier', 'M58 30H84V88L78 84L71 88L64 84L58 88Z'), b('papier', C(42, 46, 32)), b('ciel', C(42, 46, 11)), l('M58 60H84M42 24Q64 24 64 46')],
   linge: [b('tomate', 'M22 40Q24 18 44 26Q56 12 66 26Q80 24 78 40Z'), b('ciel', 'M46 40Q46 22 60 22Q70 28 66 40Z'), b('soleil', 'M16 40H84L76 88H24Z'), l('M20 54H80M22 70H78M36 40L40 88M50 40V88M64 40L60 88'), l('M12 40H88', 5)],
   balance: [b('ciel', R(12, 14, 76, 74, 14)), b('papier', 'M28 44Q28 22 50 22Q72 22 72 44Z'), l('M50 42L60 28', 3.4), f('tomate', C(50, 42, 3.5)), l('M34 38L36 39M39 30L41 32M50 26V29'), b('menthe', E(34, 66, 8, 12)), b('menthe', E(66, 66, 8, 12))],
   porte: [b('soleil', R(20, 6, 60, 86, 3)), b('tomate', R(27, 13, 46, 79, 2)), l('M34 22H47V46H34ZM53 22H66V46H53ZM34 56H47V82H34ZM53 56H66V82H53Z'), b('soleil', C(67, 51, 3.4)), l('M10 92H90', 5)],
