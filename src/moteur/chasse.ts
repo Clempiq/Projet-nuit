@@ -44,6 +44,9 @@ export interface Parcours { nom: string; indice: 0 | 1; cartes: Carte[] }
 
 export interface Chasse { reglages: Reglages; parcours: Parcours[]; duree: number }
 
+/** Sans prénom, on laisse des pointillés : l'adulte dit le prénom en lisant, ou l'écrit. */
+export const POINTILLES = '.................';
+
 export const LIMITES = {
   petite: { min: 3, max: 5 },
   grande: { min: 3, max: 12 },
@@ -157,7 +160,7 @@ const longueurs = (m: string) => m.split(/[\s’']+/).map((x) => lettres(x).leng
 
 export function creerChasse(reglages: Reglages): Chasse {
   const u = universParId.get(reglages.univers)!;
-  const prenom = reglages.prenom.trim() || 'votre enfant';
+  const prenom = reglages.prenom.trim() || POINTILLES;
   const remplir = (s: string) => typo(s.replaceAll('{prenom}', prenom));
   const tresor = cachetteDe(reglages, reglages.tresor);
   if (!tresor) throw new Error('Il manque la cachette du trésor.');

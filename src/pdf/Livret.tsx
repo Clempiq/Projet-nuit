@@ -4,7 +4,7 @@ import { universParId } from '../contenu/univers';
 import type { Encre } from '../dessins/outils';
 import { OBJETS } from '../dessins/objets';
 import { CADRE_MASCOTTE, EMBLEMES, mascotte } from '../dessins/mascotte';
-import type { Carte, Chasse, Parcours } from '../moteur/chasse';
+import { POINTILLES, type Carte, type Chasse, type Parcours } from '../moteur/chasse';
 import { typo } from '../moteur/texte';
 import { A4, Ciseaux, DEMI, DessinPdf, K, Pastille, s, TEINTES } from './base';
 import { EnigmePdf } from './enigmes';
@@ -27,7 +27,7 @@ export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLi
   const { reglages: r, parcours } = chasse;
   const u = universParId.get(r.univers)!;
   const [t1, t2] = TEINTES[r.univers];
-  const prenom = r.prenom.trim() || 'votre enfant';
+  const prenom = r.prenom.trim() || POINTILLES;
   const t = (x: string) => typo(x.replaceAll('{prenom}', prenom));
   const cartes: { p: Parcours; c: Carte }[] = parcours.flatMap((p) => p.cartes.map((c) => ({ p, c })));
   const teinte = (p: Parcours): Encre => (p.indice === 0 ? t1 : t2);
@@ -39,7 +39,7 @@ export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLi
   const E = EMBLEMES[r.univers];
 
   return (
-    <Document title={typo(`${u.titre}, la chasse de ${prenom}`)} author="Farfouillo" language="fr" creator="Farfouillo" producer="Farfouillo">
+    <Document title={typo(r.prenom.trim() ? `${u.titre}, la chasse de ${prenom}` : `${u.titre}, chasse au trésor à imprimer`)} author="Farfouillo" language="fr" creator="Farfouillo" producer="Farfouillo">
       {/* Affiche à scotcher sur la porte */}
       <Page size="A4" style={s.page}>
         <View style={{ margin: 22, flex: 1, borderWidth: 3, borderColor: K.encre, borderRadius: 18, overflow: 'hidden' }}>
@@ -51,7 +51,9 @@ export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLi
           </View>
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 34 }}>
             <Text style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>La grande chasse au trésor de</Text>
-            <Text style={[s.titre, { fontSize: prenom.length > 11 ? 48 : 66, color: K.tomate, textAlign: 'center' }]}>{prenom}</Text>
+            {r.prenom.trim()
+              ? <Text style={[s.titre, { fontSize: prenom.length > 11 ? 48 : 66, color: K.tomate, textAlign: 'center' }]}>{prenom}</Text>
+              : <View style={{ width: 330, height: 62, borderBottomWidth: 2, borderBottomColor: K.encre }} />}
             <Text style={[s.titre, { fontSize: 25, textAlign: 'center', marginTop: 12, lineHeight: 1.2 }]}>{typo(u.titre)}</Text>
             <Text style={{ fontSize: 13, marginTop: 14 }}>{typo(u.salut)}</Text>
           </View>
@@ -110,7 +112,7 @@ export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLi
           <Text style={[s.titre, { fontSize: 22, textAlign: 'center', marginTop: 18, color: K.tomate }]}>{typo(u.salut)}</Text>
           <View style={{ alignItems: 'center', marginTop: 24 }}><DessinPdf dessin={mascotte(r.univers)} cadre={CADRE_MASCOTTE} taille={112} hauteur={150} /></View>
         </View>
-        <Text style={s.pied}>À lire à voix haute avant de donner la carte n° 1</Text>
+        <Text style={s.pied}>{r.prenom.trim() ? 'À lire à voix haute avant de donner la carte n° 1' : 'À lire à voix haute avant de donner la carte n° 1. Les pointillés attendent le prénom de l’enfant.'}</Text>
       </Page>
 
       {parPaquets(blocs, 2).map((duo, i) => (
@@ -120,7 +122,7 @@ export function Livret({ chasse, options }: { chasse: Chasse; options: OptionsLi
         </Page>
       ))}
 
-      {options.diplomes ? parPaquets(r.invites.length ? [prenom, ...r.invites.filter((x) => x !== prenom)] : [r.prenom.trim(), ''], 2).map((duo, i) => (
+      {options.diplomes ? parPaquets(r.invites.length ? [prenom, ...r.invites.filter((x) => x !== prenom)].map((x) => (x === POINTILLES ? '' : x)) : [r.prenom.trim(), ''], 2).map((duo, i) => (
         <Page key={`d${i}`} size="A4" style={s.page} wrap={false}>
           {[duo[0], duo[1] ?? ''].map((nom, k) => <View key={k} style={{ height: DEMI, padding: 16 }}><Diplome nom={nom} chasse={chasse} teinte={k % 2 ? t2 : t1} /></View>)}
           <Ciseaux y={DEMI} />
