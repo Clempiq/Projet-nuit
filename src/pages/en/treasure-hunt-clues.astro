@@ -1,0 +1,69 @@
+---
+import Page from '../../layouts/Page.astro';
+import { DessinSvg } from '../../dessins/Dessin';
+import { OBJETS } from '../../dessins/objets';
+import { CACHETTES_EN as CACHETTES, NOMS_PIECES, PIECES } from '../../contenu/cachettes';
+const typo = (x: string) => x;
+const noms = NOMS_PIECES.en as Record<string, string>;
+const niveaux = [['petits', 'Ages 4-6'], ['moyens', 'Ages 7-9'], ['grands', 'Ages 10-12']] as const;
+const total = CACHETTES.length * 3;
+---
+<Page langue="en" traduction="/enigmes-chasse-au-tresor" titre={`${total} treasure hunt clues for kids, by hiding place | Farfouillo`} description={`${total} rhyming treasure hunt clues for indoor and outdoor hiding places, for ages 4 to 12: fridge, sofa, bed, bathtub, swing… Free to copy or print.`}>
+  <div class="cadre">
+    <p class="fil"><a href="/en">Home</a> › Clues</p>
+    <div style="padding-block: 1.4rem .6rem; max-width: 780px">
+      <h1>{total} treasure hunt clues for around the house</h1>
+      <p class="chapo" style="margin-top: 1.1rem">Already know where you’ll hide things? Pick the clue that leads there. {CACHETTES.length} hiding places, three age levels, and almost everything rhymes.</p>
+      <p>Copy them onto a piece of paper, or let <a href="/en/create">the hunt maker</a> lay them out for you, in order and with a story.</p>
+    </div>
+    <div class="barre">
+      <div role="group" aria-label="Age level">{niveaux.map(([id, nom]) => <button type="button" data-age={id} aria-pressed={id === 'moyens' ? 'true' : 'false'}>{nom}</button>)}</div>
+      <nav aria-label="Rooms">{PIECES.map((p) => <a href={`#${p.id}`}>{noms[p.id]}</a>)}</nav>
+    </div>
+    <div id="liste" data-montre="moyens">
+      {PIECES.map((p) => (
+        <section id={p.id}>
+          <h2>{noms[p.id]}</h2>
+          <ul>
+            {CACHETTES.filter((c) => c.piece === p.id).map((c) => (
+              <li>
+                <DessinSvg dessin={OBJETS[c.id]} taille={72} />
+                <div>
+                  <h3>{typo(c.nom.charAt(0).toUpperCase() + c.nom.slice(1))}</h3>
+                  {niveaux.map(([n, nom]) => <p class={n}><span class="invisible">{nom} : </span>{c.enigmes[n].map((l) => <span class="v">{typo(l)}</span>)}</p>)}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  <div class="etroit section article">
+    <h2 style="margin-top: 0">How to use these clues</h2>
+    <p>Start from the end. Choose where the treasure goes, then work backwards: the last clue leads to the treasure, the one before leads to the last clue, and so on until the card you hand over yourself.</p>
+    <p>Four to six clues are plenty at age five. Eight-year-olds enjoy six to nine, and older children will happily solve ten or more.</p>
+    <h2>Writing your own</h2>
+    <p>Think about what the object does, not what it is. A fridge is cold, it hums, and it lights up when you open it: three images, and your clue is nearly written. Then let it speak. “I hum a tune but have no voice” is more fun than “it is an object that hums”.</p>
+    <p><a class="bouton" href="/en/create">Turn these into a hunt</a></p>
+  </div>
+</Page>
+<style>
+  .barre { position: sticky; top: 70px; background: #fff; z-index: 4; padding: .8rem 0; border-bottom: 2px solid var(--filet); display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: center; }
+  .barre div { display: flex; gap: .4rem; } .barre button { border: 2px solid var(--encre); background: #fff; border-radius: 999px; padding: .4rem .95rem; min-height: 44px; font-weight: 700; } .barre button[aria-pressed='true'] { background: var(--encre); color: #fff; }
+  .barre nav { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; } .barre nav a { font-weight: 600; padding: .45rem 0; text-decoration: none; } .barre nav a:hover { text-decoration: underline; }
+  @media (max-width: 800px) { .barre { top: 62px; } .barre nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; white-space: nowrap; } }
+  section { scroll-margin-top: 150px; } section h2 { margin: 2.6rem 0 .4rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 0 2.6rem; }
+  li { display: grid; grid-template-columns: 72px 1fr; gap: 1.1rem; padding: 1.2rem 0; border-top: 2px solid var(--filet); margin: 0; } li h3 { margin-bottom: .35rem; }
+  #liste p { font-family: var(--lecture); margin: 0; line-height: 1.55; } .v { display: block; }
+  #liste[data-montre='petits'] p:not(.petits), #liste[data-montre='moyens'] p:not(.moyens), #liste[data-montre='grands'] p:not(.grands) { display: none; }
+</style>
+<script>
+  const liste = document.getElementById('liste')!;
+  const boutons = document.querySelectorAll<HTMLButtonElement>('[data-age]');
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    liste.dataset.montre = b.dataset.age;
+    boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>

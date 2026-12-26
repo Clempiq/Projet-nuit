@@ -33,3 +33,11 @@ for (const [i, e] of exemples.entries()) {
   // affiche, carnet, cartes 1-2, cartes 3-4, diplôme, invitations
   await vignettes(f, e.univers!, [1, 2, 4, 5, pages - 1, pages], 560);
 }
+// Version anglaise : une seule chasse d'exemple
+{
+  const r: Reglages = { ...reglagesParDefaut('en'), prenom: 'Lily', niveau: 'moyens', univers: 'pirates', formule: 'grande', graine: 12, cachettes: ['frigo', 'canape', 'lit', 'chaussures', 'baignoire', 'bibliotheque', 'plante'], tresor: 'jouets' };
+  const f = 'tmp/v/en.pdf';
+  await renderToFile(<Livret chasse={creerChasse(r)} options={{ site, invitations: true, diplomes: true }} />, f);
+  const pages = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [f]).toString())![1]);
+  await vignettes(f, 'en', [1, 2, 4, 5, pages - 1, pages], 560);
+}

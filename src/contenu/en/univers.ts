@@ -68,7 +68,7 @@ export const WORLDS: Univers[] = [
       'The cat has an alibi: it was asleep. As usual.', 'A chocolate stain! We’re on the right track.', 'The thief thinks we’re lost. The thief is wrong.', 'Magnifying glasses out, please.', 'The thief is getting nervous. We’re close.', 'Three clues, one lie. Think hard.'],
     derniere: 'The thief is surrounded! One last riddle.',
     fin: ['Case closed!', 'The loot has been found. As for the thief, there’s cream on those whiskers… {prenom}, open the hideout and share the evidence.'],
-    diplome: 'Super Detective', salut: 'The case is open!', equipes: ['The Magnifiers', 'The Moustaches'],
+    diplome: 'Super Detective', salut: 'The case is open!', equipes: ['The Magnifiers', 'The Mustaches'],
     defis: ['Move without making a single sound.', 'Describe a friend’s clothes with your eyes closed.', 'Find three things that start with the same letter.', 'Question a grown-up: where were they last night?', 'Memorize five objects in the room, then turn around and list them.', 'Walk in single file, stepping in each other’s footprints.'],
     mots: ['CLUE', 'LENS', 'THIEF', 'ALIBI', 'TRACK', 'CODE', 'SECRET', 'PROOF', 'WITNESS', 'TRAIL', 'CASE', 'NOTE', 'SHADOW', 'KEY', 'SUSPECT', 'TRICK'],
   },

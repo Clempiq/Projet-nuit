@@ -1,0 +1,47 @@
+---
+import Page from '../../layouts/Page.astro';
+import Maison from '../../components/Maison';
+import { DessinSvg } from '../../dessins/Dessin';
+import { CADRE_MASCOTTE, mascotte } from '../../dessins/mascotte';
+import { WORLDS } from '../../contenu/en/univers';
+const faq: [string, string][] = [
+  ['Is it really free?', 'Yes. The small hunt is free: every theme, three age levels, up to five steps and an answer sheet for parents. There is no sign-up.'],
+  ['How do the riddles know my house?', 'You tick your hiding places from a list of about sixty objects, from the fridge to the swing. Each one has its own riddles, written for three age levels. Farfouillo puts them in order and adds a story.'],
+  ['What happens to my child’s name?', 'It stays in your browser. The PDF is made on your own device, nothing is sent to a server and there is no account.'],
+  ['Does it print on US Letter paper?', 'Yes. Pages are A4, so choose “Fit to page” in the print window and everything lands neatly on a Letter sheet.'],
+  ['What if the children get stuck?', 'The parents’ notebook gives the answer and a hint for every riddle. You can also swap a riddle or write your own before printing.'],
+];
+const donnees = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'en', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const pages = [[1, 'Poster with the child’s name', 'The poster', 'Tape it to the door. Your child’s name is on it.'], [2, 'Table of hiding places and answers', 'The parents’ notebook', 'Where each card goes, the answer, and a hint.'], [3, 'Two riddle cards to cut out', 'The riddle cards', 'Two per sheet, ready to cut and hide.'], [5, 'Certificates to hand out at the end', 'The certificates', 'One per child, for a grand finale.']] as const;
+---
+<Page langue="en" traduction="/" titre="Printable treasure hunt for kids, made for your own home | Farfouillo" description="Tick your hiding places, choose a theme, and print. Farfouillo writes a complete treasure hunt with clues for your own home, for kids aged 4 to 12." donnees={donnees}>
+  <section class="hero"><div class="cadre">
+    <div><h1>The treasure hunt that knows your house</h1>
+      <p class="chapo">Tick your real hiding places and pick a theme. Farfouillo writes the riddles and prepares a PDF to print.</p>
+      <p class="gestes"><a class="bouton" href="/en/create">Create my free hunt</a><a href="/en/free-printable-treasure-hunts">or grab a ready-made PDF</a></p>
+      <p class="petit" style="margin: .9rem 0 0">No sign-up, ages 4 to 12.</p></div>
+    <div><Maison client:load langue="en" /></div>
+  </div></section>
+  <section class="section"><div class="cadre">
+    <h2>A real booklet, not just a list of questions</h2>
+    <p class="intro">Big letters, very little ink, and a typeface designed for children who are learning to read. Print it, cut it, hide it.</p>
+    <ul class="feuilles">{pages.map(([n, alt, t, d]) => <li><img src={`/images/apercu/en-${n}.webp`} width="560" height="792" loading="lazy" alt={alt} /><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <section class="section mondes"><div class="cadre">
+    <h2>Nine stories, one raccoon</h2>
+    <ul>{WORLDS.map((u) => <li><a href={`/en/create?theme=${u.id}`}><DessinSvg dessin={mascotte(u.id)} cadre={CADRE_MASCOTTE} taille={150} /><h3>{u.nom}</h3><p>{u.accroche}</p></a></li>)}</ul>
+  </div></section>
+  <section class="section"><div class="etroit"><h2 style="margin-bottom: 1.2rem">Questions parents ask</h2>{faq.map(([q, a]) => <details class="question"><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  <section class="fin"><div class="cadre"><h2>Somebody hid something in your house</h2><p>All that’s left is to choose where.</p><a class="bouton" href="/en/create">Create my hunt</a></div></section>
+</Page>
+<style>
+  .hero { background: var(--soleil); border-bottom: var(--trait) solid var(--encre); padding-block: clamp(2rem, 5vw, 4rem); }
+  .hero .cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1.8rem, 4vw, 4rem); align-items: center; }
+  .hero .chapo { margin: 1.2rem 0 1.6rem; max-width: 34ch; } .gestes { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0; } .gestes a:last-child { font-weight: 700; text-decoration-color: var(--encre); padding-block: .5rem; }
+  .intro { max-width: 58ch; font-size: 1.12rem; }
+  .feuilles { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; } .feuilles li { margin: 0; } .feuilles img { width: 100%; height: auto; border: 1.5px solid var(--encre); border-radius: 4px; margin-bottom: .9rem; } .feuilles p { margin: .15rem 0 0; line-height: 1.45; }
+  .mondes { background: var(--ciel); border-block: var(--trait) solid var(--encre); } .mondes ul { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2.2rem 1.4rem; } .mondes li { margin: 0; } .mondes a { text-decoration: none; display: block; } .mondes a:hover { color: inherit; } .mondes a:hover h3 { text-decoration: underline; } .mondes :global(svg) { height: auto; } .mondes h3 { margin-top: .6rem; } .mondes p { margin: .15rem 0 0; line-height: 1.4; }
+  .fin { background: var(--soleil); border-top: var(--trait) solid var(--encre); padding-block: 3rem; text-align: center; } .fin p { font-size: 1.15rem; margin: .6rem 0 1.2rem; }
+  @media (max-width: 900px) { .hero .cadre { grid-template-columns: minmax(0, 1fr); } .feuilles { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; } }
+  @media (max-width: 640px) { .mondes ul { grid-template-columns: repeat(3, 1fr); gap: 1.4rem .7rem; text-align: center; } .mondes p { display: none; } .mondes h3 { font-size: 1.02rem; } }
+</style>

@@ -179,3 +179,38 @@ describe('photos', () => {
     expect(assainir({ ...reg, retouches: { '0-lit': { photo: { image: 'https://pirate.example/x.jpg', ratio: 1 } } } })!.retouches['0-lit'].photo).toBeUndefined();
   });
 });
+
+import { CACHETTES_EN } from '../src/contenu/cachettes';
+import { WORLDS } from '../src/contenu/en/univers';
+describe('anglais', () => {
+  it('couvre toutes les cachettes et tous les univers, sans donner la réponse', () => {
+    expect(CACHETTES_EN.map((c) => c.id)).toEqual(CACHETTES.map((c) => c.id));
+    expect(WORLDS.map((u) => u.id)).toEqual(UNIVERS.map((u) => u.id));
+    const fautes: string[] = [];
+    for (const c of CACHETTES_EN) {
+      expect(c.mot).toMatch(/^[A-Z]+$/);
+      for (const n of NIVEAUX) {
+        expect(c.enigmes[n].length, `${c.id}/${n}`).toBe(n === 'petits' ? 2 : 4);
+        const mots = capitales(c.enigmes[n].join(' ')).split(' ');
+        const nom = capitales(c.nom).split(' ').filter((m) => m.length > 3 && !['YOUR', 'BATH', 'KITCHEN', 'BATHROOM', 'GARDEN', 'YARD', 'FRONT', 'DINNER', 'FAVORITE', 'FAVOURITE', 'BOARD', 'SCHOOL', 'BEAR', 'DRAWER', 'FRAME', 'SHELF', 'BASKET', 'MACHINE', 'WASHING', 'CLEANER', 'TOILET', 'WATERING', 'CONTROL', 'PANS', 'POTS', 'BOWL', 'RACK'].includes(m));
+        for (const x of new Set([c.mot, ...nom])) if (mots.some((m) => m.replace(/S$/, '') === x.replace(/S$/, ''))) fautes.push(`${c.id}/${n}: ${x}`);
+      }
+    }
+    expect(fautes).toEqual([]);
+    for (const u of WORLDS) { expect(new Set(u.narrations).size).toBe(12); expect(u.defis.length).toBe(6); for (const m of u.mots) expect(m).toMatch(/^[A-Z]+$/); }
+  });
+  it('une chasse anglaise se résout de bout en bout', () => {
+    for (let g = 0; g < 120; g++) {
+      const s = suggerer(g, 4 + (g % 8), ['cuisine', 'salon', 'chambre', 'bain', 'entree', 'garage', 'jardin']);
+      const ch = creerChasse({ ...reglagesParDefaut('en'), ...s, graine: g, niveau: NIVEAUX[g % 3], univers: WORLDS[g % 9].id, formule: 'grande', equipes: g % 2 ? 2 : 1 });
+      for (const p of ch.parcours) for (const c of p.cartes) {
+        const sol = resoudre(c.enigme);
+        if (sol === null) continue;
+        const ok = [c.cible.id, lettres(c.cible.mot), lettres(c.cible.ou)];
+        if (c.enigme.type === 'anagramme') expect(trier(sol)).toBe(trier(c.cible.mot));
+        else if (c.enigme.type === 'voyelles') expect(ok.map((x) => x.replace(/[AEIOUY]/g, '_'))).toContain(sol);
+        else expect(ok).toContain(sol);
+      }
+    }
+  }, 60000);
+});
