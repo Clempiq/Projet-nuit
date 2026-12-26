@@ -1,4 +1,5 @@
 import { type Alea, choix, entier, melanger } from './alea';
+import { propre } from './grille';
 import { capitales, lettres } from './texte';
 
 /* ------------------------------------------------------------------ */
@@ -173,7 +174,7 @@ export function creerMotsMeles(r: Alea, message: string, banque: string[], diago
     let i = 0;
     const grille = g.map((l) => l.map((c) => c ?? reste[i++]));
     // Un mot de la liste ne doit apparaître qu'une fois, sinon les lettres restantes sont fausses.
-    if (places.some((m) => compter(grille, m) !== 1)) continue;
+    if (places.some((m) => compter(grille, m) !== 1) || !propre(grille, [...places, reste])) continue;
     return { grille, mots: places.sort() };
   }
   return null;

@@ -160,11 +160,11 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
         </View>
       );
     case 'miroir': {
-      const t = e.texte.length > 26 ? 20 : e.texte.length > 18 ? 25 : 31;
+      const t = e.texte.length > 40 ? 17 : e.texte.length > 26 ? 20 : e.texte.length > 18 ? 25 : 31;
       return (
         <View style={{ alignItems: 'center' }}>
           <Consigne>Ce message se lit dans un miroir.</Consigne>
-          <View style={{ borderWidth: 2, borderColor: K.encre, borderRadius: 14, backgroundColor: K[teinte], paddingVertical: 26, width: 460, alignItems: 'center', marginTop: 8 }}>
+          <View style={{ borderWidth: 2, borderColor: K.encre, borderRadius: 14, backgroundColor: K[teinte], paddingVertical: 26, paddingHorizontal: 16, width: 460, alignItems: 'center', marginTop: 8 }}>
             <Text style={{ fontWeight: 700, fontSize: t, lineHeight: 1.2, textAlign: 'center', transform: 'scale(-1, 1)' }}>{e.texte}</Text>
           </View>
         </View>

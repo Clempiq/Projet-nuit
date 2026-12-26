@@ -147,3 +147,25 @@ describe('chasse complète', () => {
     expect(assainir({ cachettes: ['__proto__', 'frigo', 3], univers: 'x', tresor: {} })!.cachettes).toEqual(['frigo']);
   });
 });
+
+import { creerGrille } from '../src/moteur/grille';
+import { creerIle } from '../src/moteur/ile';
+describe('outils gratuits', () => {
+  it('grille libre : tous les mots sont placés et lisibles', () => {
+    for (let g = 0; g < 60; g++) {
+      const u = UNIVERS[g % 9], sens = (['facile', 'moyen', 'difficile'] as const)[g % 3];
+      const x = creerGrille(creerAlea(g), u.mots, sens)!;
+      expect(x.mots.length).toBe(u.mots.length);
+      x.cases.forEach((c, i) => expect(c.map(([a, b]) => x.grille[b][a]).join('')).toBe(x.mots[i]));
+    }
+    expect(creerGrille(creerAlea(1), [], 'facile')).toBeNull();
+    expect(creerGrille(creerAlea(1), Array.from({ length: 30 }, (_, i) => 'ANTICONSTITUTION'.slice(0, 16 - (i % 9)) + 'ABCDEFGHIJKLMNOPQRSTUVWXYZABCD'[i]), 'moyen')).toBeTruthy();
+  });
+  it('île : la croix et les repères restent dans le cadre', () => {
+    for (let g = 0; g < 200; g++) {
+      const i = creerIle(creerAlea(g));
+      for (const p of [...i.reperes, i.croix]) { expect(p.x).toBeGreaterThan(100); expect(p.x).toBeLessThan(860); expect(p.y).toBeGreaterThan(60); expect(p.y).toBeLessThan(600); }
+      expect(i.contour).not.toContain('NaN'); expect(i.sentier).not.toContain('NaN');
+    }
+  });
+});

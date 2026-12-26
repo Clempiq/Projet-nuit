@@ -10,7 +10,7 @@ import type { TypeEnigme } from '../moteur/casse-tetes';
 import {
   assainir, cachetteDe, creerChasse, depuisLien, LIMITES, reglagesParDefaut, suggerer, versLien, type Carte, type Reglages,
 } from '../moteur/chasse';
-import { lettres, typo } from '../moteur/texte';
+import { capitales, lettres, typo } from '../moteur/texte';
 import { lireAcces } from './acces';
 import Lecteur from './Lecteur';
 import './maison.css';
@@ -244,6 +244,9 @@ function Imprimer({ r, maj, titre, acces }: Props) {
   const u = UNIVERS.find((x) => x.id === r.univers)!;
   const prenom = r.prenom.trim();
 
+  const [avecDiplomes, avecInvitations] = [acces && diplomes, acces && invitations];
+  const fabriquer = useCallback(async () => (await import('../pdf/fabriquer')).fabriquer(chasse, { diplomes: avecDiplomes, invitations: avecInvitations, site: location.origin }), [chasse, avecDiplomes, avecInvitations]);
+
   const relancer = (c: Carte) => maj({ retouches: { ...r.retouches, [c.cle]: { tour: (r.retouches[c.cle]?.tour ?? 0) + 1 } } });
   const partager = async () => {
     const url = `${location.origin}/creer#${versLien(r)}`;
@@ -311,7 +314,7 @@ function Imprimer({ r, maj, titre, acces }: Props) {
           )}
         </div>
         <div className="cote">
-          <Lecteur chasse={chasse} diplomes={acces && diplomes} invitations={acces && invitations} />
+          <Lecteur fabriquer={fabriquer} nom={`chasse-au-tresor-${capitales(prenom).toLowerCase().replace(/ /g, '-') || 'surprise'}`} />
           <button type="button" className="lien" style={{ marginTop: '.5rem' }} onClick={partager}>Garder ou partager cette chasse</button>
           <p className="petit doux" role="status" style={{ margin: 0 }}>{copie}</p>
         </div>

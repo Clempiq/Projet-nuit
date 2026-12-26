@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import type { Chasse } from '../moteur/chasse';
-import { capitales } from '../moteur/texte';
 
-/** Fabrique le PDF dans le navigateur et le montre page par page : l'aperçu est exactement le fichier imprimé. */
-export default function Lecteur({ chasse, diplomes, invitations }: { chasse: Chasse; diplomes: boolean; invitations: boolean }) {
+/** « fabriquer » doit être mémoïsé : chaque nouvelle fonction relance l'impression.
+ *  Fabrique le PDF dans le navigateur et le montre page par page : l'aperçu est exactement le fichier imprimé. */
+export default function Lecteur({ fabriquer, nom, paysage = false }: { fabriquer: () => Promise<Blob>; nom: string; paysage?: boolean }) {
   const [blob, setBlob] = useState<Blob | null>(null);
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
   const [page, setPage] = useState(1);
@@ -17,8 +16,7 @@ export default function Lecteur({ chasse, diplomes, invitations }: { chasse: Cha
     setEtat('travail');
     const t = setTimeout(async () => {
       try {
-        const [{ fabriquer }, { ouvrir }] = await Promise.all([import('../pdf/fabriquer'), import('./pdfjs')]);
-        const b = await fabriquer(chasse, { diplomes, invitations, site: location.origin });
+        const [b, { ouvrir }] = await Promise.all([fabriquer(), import('./pdfjs')]);
         if (!vivant) return;
         const d = await ouvrir(await b.arrayBuffer());
         if (!vivant) { void d.loadingTask.destroy(); return; }
@@ -29,7 +27,7 @@ export default function Lecteur({ chasse, diplomes, invitations }: { chasse: Cha
       } catch (e) { console.error(e); if (vivant) setEtat('erreur'); }
     }, 350);
     return () => { vivant = false; clearTimeout(t); };
-  }, [chasse, diplomes, invitations, essai]);
+  }, [fabriquer, essai]);
 
   useEffect(() => {
     if (!doc) return;
@@ -57,7 +55,7 @@ export default function Lecteur({ chasse, diplomes, invitations }: { chasse: Cha
     if (!blob) return;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `chasse-au-tresor-${capitales(chasse.reglages.prenom).toLowerCase().replace(/ /g, '-') || 'surprise'}.pdf`;
+    a.download = `${nom}.pdf`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   };
@@ -66,7 +64,7 @@ export default function Lecteur({ chasse, diplomes, invitations }: { chasse: Cha
   return (
     <>
       <div className="lecteur" aria-busy={etat === 'travail'}>
-        <div className="feuille">
+        <div className="feuille" style={paysage ? { aspectRatio: '297 / 210' } : undefined}>
           {!doc && etat === 'travail' && <p style={{ margin: 0 }}>Impression en cours…</p>}
           {etat === 'erreur' && <div style={{ textAlign: 'center', padding: '1rem' }}><p>Le PDF n’a pas pu se fabriquer.</p><button type="button" className="bouton clair court" onClick={() => setEssai(essai + 1)}>Réessayer</button></div>}
           <canvas ref={toile} role="img" aria-label={`Aperçu de la page ${page} sur ${n}`} hidden={!doc || etat === 'erreur'} style={{ opacity: etat === 'travail' ? 0.5 : 1 }} />
