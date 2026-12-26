@@ -1,4 +1,5 @@
-import type { Cachette, Niveau, Piece } from './types';
+import { HIDING_PLACES } from './en/cachettes';
+import type { Cachette, Langue, Niveau, Piece } from './types';
 
 /**
  * Chaque cachette porte trois devinettes écrites pour elle :
@@ -297,3 +298,15 @@ export const CACHETTES: Cachette[] = (Object.entries(PAR_PIECE) as [Exclude<Piec
 );
 
 export const parId = new Map(CACHETTES.map((c) => [c.id, c]));
+
+/** Mêmes cachettes et mêmes pièces, textes anglais */
+export const CACHETTES_EN: Cachette[] = HIDING_PLACES.map(([id, nom, mot, ou, pose, p, m, g]) => ({
+  id, nom, mot, ou, pose, piece: parId.get(id)!.piece, enigmes: { petits: v(p), moyens: v(m), grands: v(g) },
+}));
+const parIdEn = new Map(CACHETTES_EN.map((c) => [c.id, c]));
+export const cachettesDe = (l: Langue) => (l === 'en' ? CACHETTES_EN : CACHETTES);
+export const parIdDe = (l: Langue) => (l === 'en' ? parIdEn : parId);
+export const NOMS_PIECES: Record<Langue, Record<Exclude<Piece, 'perso'>, string>> = {
+  fr: { cuisine: 'Cuisine', salon: 'Salon', chambre: 'Chambre', bain: 'Salle de bain', entree: 'Entrée', garage: 'Buanderie, garage', jardin: 'Dehors' },
+  en: { cuisine: 'Kitchen', salon: 'Living room', chambre: 'Bedroom', bain: 'Bathroom', entree: 'Hallway', garage: 'Laundry and garage', jardin: 'Outside' },
+};

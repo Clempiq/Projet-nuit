@@ -1,3 +1,4 @@
+export type Langue = 'fr' | 'en';
 export type Niveau = 'petits' | 'moyens' | 'grands';
 
 export type Piece = 'cuisine' | 'salon' | 'chambre' | 'bain' | 'entree' | 'garage' | 'jardin' | 'perso';

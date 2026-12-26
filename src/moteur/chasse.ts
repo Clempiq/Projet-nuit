@@ -1,12 +1,13 @@
-import { parId } from '../contenu/cachettes';
-import { universParId } from '../contenu/univers';
-import type { Cachette, Niveau, UniversId } from '../contenu/types';
+import { parId, parIdDe } from '../contenu/cachettes';
+import { universParId, universParIdDe } from '../contenu/univers';
+import type { Cachette, Langue, Niveau, UniversId } from '../contenu/types';
+import { TEXTES } from '../textes';
 import { creerAlea, choix, hacher, melanger, type Alea } from './alea';
 import {
   creerAnagramme, creerBataille, creerCalcul, creerCesar, creerLabyrinthe, creerMorse, creerMotsMeles,
   creerSymboles, creerVoyelles, type Enigme, type TypeEnigme,
 } from './casse-tetes';
-import { lettres, typo } from './texte';
+import { lettres, typoDe } from './texte';
 
 export interface CachettePerso { id: string; nom: string; ou: string }
 export interface Photo { image: string; ratio: number }
@@ -14,6 +15,7 @@ export interface Photo { image: string; ratio: number }
 export interface Retouche { tour?: number; texte?: string; photo?: Photo }
 
 export interface Reglages {
+  langue: Langue;
   prenom: string;
   niveau: Niveau;
   univers: UniversId;
@@ -56,16 +58,12 @@ export const LIMITES = {
   grande: { min: 3, max: 12 },
 } as const;
 
-export const reglagesParDefaut = (): Reglages => ({
+export const reglagesParDefaut = (langue: Langue = 'fr'): Reglages => ({
+  langue,
   prenom: '', niveau: 'moyens', univers: 'pirates',
   cachettes: [], perso: [], tresor: '', equipes: 1, graine: 1, formule: 'petite',
   invites: [], fete: { date: '', heure: '', lieu: '', reponse: '' }, retouches: {}, eco: false,
 });
-
-const DANS_PIECE: Record<string, string> = {
-  cuisine: 'dans la cuisine', salon: 'dans le salon', chambre: 'dans une chambre', bain: 'dans la salle de bain ou les toilettes',
-  entree: 'du côté de l’entrée', garage: 'du côté de la buanderie ou du garage', jardin: 'dehors',
-};
 
 const TYPES: Record<Reglages['formule'], Record<Niveau, TypeEnigme[]>> = {
   petite: {
@@ -81,13 +79,13 @@ const TYPES: Record<Reglages['formule'], Record<Niveau, TypeEnigme[]>> = {
 };
 
 export function cachetteDe(r: Reglages, id: string): Cachette | undefined {
-  const c = parId.get(id);
+  const c = parIdDe(r.langue).get(id);
   if (c) return c;
   const p = r.perso.find((x) => x.id === id);
   if (!p) return undefined;
   return {
-    id: p.id, nom: p.nom, ou: p.ou || p.nom, mot: lettres(p.nom.replace(/^(l’|l'|la |le |les |un |une |des |mon |ma |mes )/i, '')),
-    pose: `Cachez la carte à cet endroit : ${p.ou || p.nom}.`, piece: 'perso',
+    id: p.id, nom: p.nom, ou: p.ou || p.nom, mot: lettres(p.nom.replace(r.langue === 'en' ? /^(the |a |an |my |our )/i : /^(l’|l'|la |le |les |un |une |des |mon |ma |mes )/i, '')),
+    pose: TEXTES[r.langue].pouce.poseLibre(p.ou || p.nom), piece: 'perso',
     enigmes: { petits: [], moyens: [], grands: [] },
   };
 }
@@ -134,7 +132,7 @@ const court = (c: Cachette, max: number) => (lettres(c.ou).length <= max ? c.ou 
 export function creerEnigme(t: TypeEnigme, c: Cachette, r: Alea, reg: Reglages, leurres: Cachette[]): Enigme | null {
   const dur = reg.niveau === 'grands';
   switch (t) {
-    case 'devinette': return { type: 'devinette', lignes: c.enigmes[reg.niveau].map(typo) };
+    case 'devinette': return { type: 'devinette', lignes: c.enigmes[reg.niveau].map(typoDe(reg.langue)) };
     case 'ombre': return { type: 'ombre', dessin: c.id };
     case 'morceaux': {
       const [cols, rangs] = [3, 2];
@@ -158,7 +156,7 @@ export function creerEnigme(t: TypeEnigme, c: Cachette, r: Alea, reg: Reglages, 
     case 'voyelles': return creerVoyelles(court(c, 24));
     case 'motsmeles': {
       const message = dur ? court(c, 16) : c.mot;
-      const g = creerMotsMeles(r, message, universParId.get(reg.univers)!.mots, dur);
+      const g = creerMotsMeles(r, message, universParIdDe(reg.langue).get(reg.univers)!.mots, dur);
       return g && { type: 'motsmeles', ...g, longueurs: longueurs(message) };
     }
     case 'calcul': return creerCalcul(r, c.mot, dur);
@@ -171,16 +169,17 @@ export function creerEnigme(t: TypeEnigme, c: Cachette, r: Alea, reg: Reglages, 
 const longueurs = (m: string) => m.split(/[\s’']+/).map((x) => lettres(x).length).filter(Boolean);
 
 export function creerChasse(reglages: Reglages): Chasse {
-  const u = universParId.get(reglages.univers)!;
+  const u = universParIdDe(reglages.langue).get(reglages.univers)!;
+  const typo = typoDe(reglages.langue), pouce = TEXTES[reglages.langue].pouce;
   const prenom = reglages.prenom.trim() || POINTILLES;
   const remplir = (s: string) => typo(s.replaceAll('{prenom}', prenom));
   const tresor = cachetteDe(reglages, reglages.tresor);
-  if (!tresor) throw new Error('Il manque la cachette du trésor.');
+  if (!tresor) throw new Error('tresor');
   const cachettes = [...new Set(reglages.cachettes)].filter((id) => id !== reglages.tresor)
     .map((id) => cachetteDe(reglages, id)).filter((c): c is Cachette => !!c);
   const tous = [...cachettes, tresor];
   // Leurres des labyrinthes : d'abord des cachettes du catalogue, faciles à dessiner
-  const leurres = [...parId.values()].filter((c) => !['jardin', 'garage'].includes(c.piece) || tous.some((t) => t.piece === c.piece));
+  const leurres = [...parIdDe(reglages.langue).values()].filter((c) => !['jardin', 'garage'].includes(c.piece) || tous.some((t) => t.piece === c.piece));
 
   const parcours: Parcours[] = [];
   for (let e = 0; e < reglages.equipes; e++) {
@@ -231,8 +230,7 @@ export function creerChasse(reglages: Reglages): Chasse {
         enigme,
         defi: !derniere && i % 2 === 1 ? typo(defis[Math.floor(i / 2) % defis.length]) : null,
         coupDePouce: typo(cible.piece === 'perso'
-          ? `ça commence par « ${cible.mot[0] ?? '?'} ».`
-          : `c’est ${DANS_PIECE[cible.piece]}, ça commence par « ${cible.mot[0]} ».`),
+          ? pouce.sans(cible.mot[0] ?? '?') : pouce.avec(pouce.pieces[cible.piece], cible.mot[0])),
       };
     });
     parcours.push({ nom: reglages.equipes === 2 ? u.equipes[e] : '', indice: e as 0 | 1, cartes });
@@ -274,6 +272,7 @@ export function assainir(x: unknown): Reglages | null {
         tour: Number.isInteger(v.tour) ? Math.min(999, Math.max(0, v.tour!)) : 0, texte: txt(v.texte, 400) || undefined,
         ...(photoValide(v.photo) ? { photo: { image: v.photo.image, ratio: v.photo.ratio } } : {}) };
   return {
+    langue: o.langue === 'en' ? 'en' : 'fr',
     prenom: txt(o.prenom, 24),
     niveau: ['petits', 'moyens', 'grands'].includes(o.niveau as string) ? (o.niveau as Niveau) : d.niveau,
     univers: universParId.has(o.univers as UniversId) ? (o.univers as UniversId) : d.univers,

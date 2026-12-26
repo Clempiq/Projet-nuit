@@ -1,4 +1,5 @@
-import type { Univers } from './types';
+import { WORLDS } from './en/univers';
+import type { Langue, Univers } from './types';
 
 export const UNIVERS: Univers[] = [
   {
@@ -220,3 +221,6 @@ export const UNIVERS: Univers[] = [
 ];
 
 export const universParId = new Map(UNIVERS.map((u) => [u.id, u]));
+const enParId = new Map(WORLDS.map((u) => [u.id, u]));
+export const universDe = (l: Langue) => (l === 'en' ? WORLDS : UNIVERS);
+export const universParIdDe = (l: Langue) => (l === 'en' ? enParId : universParId);

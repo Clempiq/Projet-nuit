@@ -1,5 +1,6 @@
 import { Circle, Image, Path, Rect, Svg, Text, View } from '@react-pdf/renderer';
-import type { Niveau } from '../contenu/types';
+import type { Langue, Niveau } from '../contenu/types';
+import { TEXTES } from '../textes';
 import { type Encre } from '../dessins/outils';
 import { OBJETS } from '../dessins/objets';
 import { SIGNES } from '../dessins/symboles';
@@ -39,7 +40,8 @@ const decouper = <T,>(l: T[], coupures: number[]) => {
   return b.slice(1).map((fin, i) => l.slice(b[i], fin));
 };
 
-export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; teinte: Encre }) {
+export function EnigmePdf({ e, niveau, teinte, langue = 'fr' }: { e: Enigme; niveau: Niveau; teinte: Encre; langue?: Langue }) {
+  const T = TEXTES[langue].enigmes;
   switch (e.type) {
     case 'devinette':
     case 'libre': {
@@ -55,7 +57,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
     case 'ombre':
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Quelle est cette ombre ? Allez voir !</Consigne>
+          <Consigne>{T.ombre}</Consigne>
           <DessinPdf dessin={OBJETS[e.dessin]} taille={168} ombre />
         </View>
       );
@@ -65,7 +67,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const haut = t * (h / pas);
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Découpez les six morceaux et remettez l’image dans l’ordre.</Consigne>
+          <Consigne>{T.morceaux}</Consigne>
           {Array.from({ length: e.rangs }, (_, y) => (
             <View key={y} style={{ flexDirection: 'row' }}>
               {Array.from({ length: e.cols }, (_, x) => {
@@ -87,7 +89,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const pw = W / e.cols, ph = h / e.rangs;
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Une photo en morceaux ! Découpez, assemblez… et reconnaissez l’endroit.</Consigne>
+          <Consigne>{T.photo}</Consigne>
           {Array.from({ length: e.rangs }, (_, y) => (
             <View key={y} style={{ flexDirection: 'row' }}>
               {Array.from({ length: e.cols }, (_, x) => {
@@ -121,7 +123,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const vig = niveau === 'petits' ? 42 : 34;
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Un seul chemin sort du labyrinthe. Où mène-t-il ?</Consigne>
+          <Consigne>{T.laby}</Consigne>
           <Svg viewBox={`0 0 ${W + 28} ${H + 20}`} style={{ width: W + 28, height: H + 20 }}>
             <Path d={`M${ex - 5} 2L${ex + 5} 2L${ex} 10Z`} fill={K.tomate} />
             <Path d={traits.join('')} stroke={K.encre} strokeWidth={niveau === 'petits' ? 2.4 : 1.7} strokeLinecap="round" fill="none" />
@@ -142,7 +144,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const t = n > 16 ? 17 : 22;
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Remplacez chaque signe par sa lettre.</Consigne>
+          <Consigne>{T.symboles}</Consigne>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 14, rowGap: 10, marginBottom: 16 }}>
             {e.code.map((m, i) => (
               <View key={i} style={{ flexDirection: 'row' }}>
@@ -169,7 +171,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
     case 'anagramme':
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Les lettres se sont mélangées. Remettez-les dans l’ordre.</Consigne>
+          <Consigne>{T.anagramme}</Consigne>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, marginBottom: 22, marginTop: 6 }}>
             {[...e.groupes.join('')].map((c, i) => (
               <View key={i} style={{ width: 38, height: 42, borderWidth: 1.6, borderColor: K.encre, borderRadius: 6, backgroundColor: i % 2 ? '#fff' : K[teinte], alignItems: 'center', justifyContent: 'center', transform: `rotate(${[-7, 5, -3, 8, -5, 3][i % 6]}deg)` }}>
@@ -184,7 +186,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const t = e.texte.length > 40 ? 17 : e.texte.length > 26 ? 20 : e.texte.length > 18 ? 25 : 31;
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Ce message se lit dans un miroir.</Consigne>
+          <Consigne>{T.miroir}</Consigne>
           <View style={{ borderWidth: 2, borderColor: K.encre, borderRadius: 14, backgroundColor: K[teinte], paddingVertical: 26, paddingHorizontal: 16, width: 460, alignItems: 'center', marginTop: 8 }}>
             <Text style={{ fontWeight: 700, fontSize: t, lineHeight: 1.2, textAlign: 'center', transform: 'scale(-1, 1)' }}>{e.texte}</Text>
           </View>
@@ -194,7 +196,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
     case 'voyelles':
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Toutes les voyelles se sont envolées ! Remettez A, E, I, O, U, Y.</Consigne>
+          <Consigne>{T.voyelles}</Consigne>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20, rowGap: 12, marginTop: 14 }}>
             {e.mots.map((m, i) => (
               <View key={i} style={{ flexDirection: 'row' }}>
@@ -212,7 +214,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const n = e.grille.length, c = Math.min(28, 208 / n);
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>{niveau === 'grands' ? 'Barrez les mots, cachés dans tous les sens. Les lettres restantes donnent la réponse.' : 'Barrez les mots. Les lettres restantes, lues ligne par ligne, donnent la réponse.'}</Consigne>
+          <Consigne>{niveau === 'grands' ? T.motsSens : T.mots}</Consigne>
           <View style={{ flexDirection: 'row', gap: 26, alignItems: 'center' }}>
             <View style={{ borderWidth: 1.6, borderColor: K.encre }}>
               {e.grille.map((l, y) => (
@@ -239,7 +241,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const ops = decouper(e.operations, e.coupures);
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Calculez, puis cherchez la lettre qui correspond au résultat.</Consigne>
+          <Consigne>{T.calcul}</Consigne>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 7, rowGap: 9, marginBottom: 14, maxWidth: 500 }}>
             {ops.flat().map((o, i) => (
               <View key={i} style={{ width: 64, borderWidth: 1.3, borderColor: K.encre, borderRadius: 6, alignItems: 'center', paddingTop: 5, paddingBottom: 3 }}>
@@ -260,7 +262,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const c = 27;
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Comme à la bataille navale : cherchez la lettre de chaque case.</Consigne>
+          <Consigne>{T.bataille}</Consigne>
           <View style={{ flexDirection: 'row', gap: 26, alignItems: 'center' }}>
             <View>
               <View style={{ flexDirection: 'row', marginLeft: 20 }}>
@@ -297,7 +299,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
       const alpha = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>{`Code de César : chaque lettre a avancé de ${e.decalage} ${e.decalage > 1 ? 'rangs' : 'rang'}. Faites-la reculer !`}</Consigne>
+          <Consigne>{T.cesar(e.decalage)}</Consigne>
           <Text style={{ fontFamily: 'Titre', fontSize: e.texte.length > 20 ? 23 : 28, letterSpacing: 3, textAlign: 'center', lineHeight: 1.2, marginVertical: 8 }}>{e.texte}</Text>
           <View style={{ marginBottom: 14, marginTop: 4 }}><Cases longueurs={e.texte.split(' ').map((m) => m.length)} c={e.texte.length > 20 ? 18 : 22} /></View>
           <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: K.encre, borderRadius: 4 }}>
@@ -305,14 +307,14 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
               <Text key={c} style={{ width: 18, textAlign: 'center', fontSize: 11.5, paddingVertical: 3, backgroundColor: i % 2 ? '#fff' : K[teinte] }}>{c}</Text>
             ))}
           </View>
-          <Text style={{ fontSize: 10, marginTop: 5 }}>{`Exemple : ${alpha[e.decalage]} devient A, ${alpha[e.decalage + 1]} devient B.`}</Text>
+          <Text style={{ fontSize: 10, marginTop: 5 }}>{T.exemple(alpha[e.decalage], alpha[e.decalage + 1])}</Text>
         </View>
       );
     }
     case 'morse':
       return (
         <View style={{ alignItems: 'center' }}>
-          <Consigne>Message en morse ! Chaque case cache une lettre.</Consigne>
+          <Consigne>{T.morse}</Consigne>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 14, rowGap: 10, marginBottom: 14 }}>
             {e.mots.map((m, i) => (
               <View key={i} style={{ flexDirection: 'row' }}>

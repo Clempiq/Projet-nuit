@@ -5,6 +5,8 @@ export const capitales = (s: string) =>
 
 export const lettres = (s: string) => capitales(s).replace(/ /g, '');
 
+export const typoDe = (l: 'fr' | 'en') => (l === 'en' ? (s: string) => s.replace(/'/g, '’') : typo);
+
 /** Espaces insécables français devant ! ? : ; » et après « */
 export const typo = (s: string) =>
   s.replace(/'/g, '’').replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
