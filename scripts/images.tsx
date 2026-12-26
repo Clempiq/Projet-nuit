@@ -1,0 +1,22 @@
+/** Favicon, icônes et image de partage. `npm run images` */
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import sharp from 'sharp';
+import { chromium } from 'playwright';
+import { DessinSvg } from '../src/dessins/Dessin';
+import { CADRE_MASCOTTE, mascotte, portrait } from '../src/dessins/mascotte';
+import { OBJETS } from '../src/dessins/objets';
+mkdirSync('public/images', { recursive: true });
+const tete = renderToStaticMarkup(<DessinSvg dessin={portrait()} cadre="0 0 100 80" />).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+writeFileSync('public/favicon.svg', tete);
+const icone = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FFC83D"/><svg x="13" y="20" width="74" height="60" viewBox="0 0 100 80">${tete.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></svg>`;
+for (const t of [180, 192, 512]) await sharp(Buffer.from(icone), { density: 400 }).resize(t, t).png().toFile(`public/images/icone-${t}.png`);
+writeFileSync('public/manifest.webmanifest', JSON.stringify({ name: 'Farfouillo', short_name: 'Farfouillo', lang: 'fr', start_url: '/creer', display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFC83D', icons: [192, 512].map((s) => ({ src: `/images/icone-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }));
+const o = (id: string, t: number) => renderToStaticMarkup(<DessinSvg dessin={OBJETS[id]} taille={t} />);
+const police = `file://${process.cwd()}/public/fonts/BagelFatOne.ttf`;
+writeFileSync('tmp/partage.html', `<meta charset=utf8><style>@font-face{font-family:B;src:url(${police})}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#FFC83D;color:#1F2A5A;font-family:B;position:relative;overflow:hidden}h1{font-weight:400;font-size:88px;line-height:1.02;position:absolute;left:64px;top:104px;width:660px}.m{position:absolute;right:26px;bottom:-22px}.b{position:absolute;left:64px;bottom:58px;display:flex;gap:18px}.b div{background:#fff;border:4px solid #1F2A5A;border-radius:18px;padding:10px}.n{position:absolute;left:66px;top:46px;font-size:34px}</style><p class=n>Farfouillo</p><h1>La chasse au trésor qui connaît votre maison</h1><div class=b>${['frigo', 'canape', 'baignoire', 'lit', 'arbre'].map((x) => `<div>${o(x, 84)}</div>`).join('')}</div><div class=m>${renderToStaticMarkup(<DessinSvg dessin={mascotte('pirates')} cadre={CADRE_MASCOTTE} taille={450} />).replace('height="450"', 'height="606"')}</div>`);
+const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--allow-file-access-from-files'] });
+const p = await nav.newPage({ viewport: { width: 1200, height: 630 } });
+await p.goto(`file://${process.cwd()}/tmp/partage.html`); await p.waitForTimeout(300);
+await p.screenshot({ path: 'public/images/partage.png' }); await nav.close();

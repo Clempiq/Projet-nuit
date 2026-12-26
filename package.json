@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
+    "images": "tsx --tsconfig tsconfig.json scripts/images.tsx",
     "pdfs": "tsx --tsconfig tsconfig.json scripts/pdfs-gratuits.tsx"
   },
   "dependencies": {

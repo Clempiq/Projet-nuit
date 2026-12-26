@@ -1,0 +1,49 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+import Telechargements from '../components/Telechargements.astro';
+import { DessinSvg } from '../dessins/Dessin';
+import { OBJETS } from '../dessins/objets';
+import { PAGES_AGE } from '../contenu/pages';
+import { parId } from '../contenu/cachettes';
+import { typo } from '../moteur/texte';
+export const getStaticPaths = () => PAGES_AGE.map((a) => ({ params: { age: a.url }, props: { a } }));
+const { a } = Astro.props;
+const slug = { petits: '5-ans', moyens: '8-ans', grands: '10-ans' }[a.niveau];
+const exemples = { petits: ['frigo', 'lit', 'chaussures', 'baignoire'], moyens: ['canape', 'horloge', 'machine', 'escalier'], grands: ['casserole', 'chaussettes', 'serviette', 'reveil'] }[a.niveau].map((id) => parId.get(id)!);
+---
+<Page titre={`${a.titre} | Farfouillo`} description={a.description}>
+  <div class="cadre">
+    <p class="fil"><a href="/">Accueil</a> › <a href="/chasse-au-tresor-gratuite-a-imprimer">PDF gratuits</a> › {a.ages}</p>
+    <div class="haut">
+      <div><h1>{a.h1}</h1><p class="chapo">{a.chapo}</p><a class="bouton" href={`/creer?age=${a.niveau}`}>Créer une chasse {a.ages}</a></div>
+      <dl><div><dt>Durée</dt><dd>{a.duree}</dd></div><div><dt>Longueur</dt><dd>{a.etapes}</dd></div><div><dt>Groupe</dt><dd>{a.enfants}</dd></div></dl>
+    </div>
+  </div>
+  <div class="cadre section" style="padding-top: 1rem">
+    <h2>Neuf PDF gratuits pour les {a.ages}</h2>
+    <p style="max-width: 62ch">Cinq énigmes, des cachettes que l’on trouve partout (un lit, le canapé, le frigo) et le trésor dans la machine à laver. Il ne reste qu’à imprimer.</p>
+    <Telechargements ages={[{ slug, nom: 'gratuit' }]} />
+  </div>
+  <section class="section exemples"><div class="cadre">
+    <h2>Quelques énigmes de ce niveau</h2>
+    <ul>{exemples.map((c) => <li><details><summary>{c.enigmes[a.niveau].map((l) => <span>{typo(l)}</span>)}<b>Voir la réponse</b></summary><div class="rep"><DessinSvg dessin={OBJETS[c.id]} taille={64} /> {typo(c.nom)}</div></details></li>)}</ul>
+    <p><a href="/enigmes-chasse-au-tresor">Lire toutes les énigmes, cachette par cachette</a></p>
+  </div></section>
+  <div class="etroit section article" style="padding-top: 1.6rem">
+    {a.sections.map((s) => <><h2>{typo(s.h)}</h2>{s.p.map((x) => <p>{typo(x)}</p>)}</>)}
+  </div>
+  <Appel titre="Vos cachettes, leur âge, votre histoire" texte="Indiquez ce qu’il y a chez vous, Farfouillo s’occupe des rimes et des codes." lien={`/creer?age=${a.niveau}`} />
+</Page>
+<style>
+  .haut { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(1.4rem, 5vw, 4rem); align-items: end; padding-block: 1.4rem 2.4rem; }
+  .haut .chapo { margin: 1.1rem 0 1.5rem; max-width: 48ch; }
+  dl { margin: 0; border-top: var(--trait) solid var(--encre); } dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--filet); padding: .7rem 0; } dt { font-weight: 700; } dd { margin: 0; text-align: right; }
+  @media (max-width: 800px) { .haut { grid-template-columns: 1fr; } }
+  .exemples { background: var(--ciel); border-block: var(--trait) solid var(--encre); }
+  .exemples ul { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; } .exemples li { margin: 0; }
+  .exemples details { background: #fff; border: var(--trait) solid var(--encre); border-radius: var(--r); padding: 1.1rem 1.3rem; }
+  .exemples summary { cursor: pointer; font-family: var(--lecture); font-size: 1.08rem; list-style: none; } .exemples summary::-webkit-details-marker { display: none; } .exemples summary span { display: block; }
+  .exemples b { font: 700 1rem var(--texte); text-decoration: underline; text-decoration-color: var(--tomate); text-underline-offset: .2em; display: block; margin-top: .7rem; } .exemples details[open] b { display: none; }
+  .rep { display: flex; align-items: center; gap: .8rem; font-weight: 700; margin-top: .6rem; }
+</style>

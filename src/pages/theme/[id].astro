@@ -1,0 +1,84 @@
+---
+import Page from '../../layouts/Page.astro';
+import Appel from '../../components/Appel.astro';
+import Telechargements from '../../components/Telechargements.astro';
+import { DessinSvg } from '../../dessins/Dessin';
+import { CADRE_MASCOTTE, EMBLEMES, mascotte } from '../../dessins/mascotte';
+import { UNIVERS } from '../../contenu/univers';
+import { PAGES_UNIVERS } from '../../contenu/pages';
+import { typo } from '../../moteur/texte';
+import { ENCRES } from '../../dessins/outils';
+import { TEINTES } from '../../pdf/base';
+export const getStaticPaths = () => UNIVERS.map((u) => ({ params: { id: u.id }, props: { u } }));
+const { u } = Astro.props;
+const p = PAGES_UNIVERS[u.id];
+const autres = UNIVERS.filter((x) => x.id !== u.id).slice(0, 8);
+const fond = ENCRES[TEINTES[u.id][0]];
+const base = Astro.site!.href.replace(/\/$/, '');
+const donnees = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${base}/` }, { '@type': 'ListItem', position: 2, name: 'Thèmes', item: `${base}/theme` }, { '@type': 'ListItem', position: 3, name: u.nom, item: `${base}/theme/${u.id}` }] };
+---
+<Page titre={`${p.titre} (PDF gratuit) | Farfouillo`} description={p.description} donnees={donnees}>
+  <section class="hero" style={`--fond: ${fond}`}>
+    <div class="cadre">
+      <div>
+        <p class="fil" style="padding: 0; color: inherit"><a href="/">Accueil</a> › <a href="/theme">Thèmes</a> › {u.nom}</p>
+        <h1>{p.titre}</h1>
+        <p class="chapo">{p.chapo}</p>
+        <a class="bouton" href={`/creer?theme=${u.id}`}>Créer ma chasse {u.nom}</a>
+      </div>
+      <DessinSvg dessin={mascotte(u.id)} cadre={CADRE_MASCOTTE} taille={330} />
+    </div>
+  </section>
+  <div class="cadre section">
+    <h2>{typo(u.titre)}</h2>
+    <div class="histoire">
+      <blockquote>{u.intro.map((x) => <p>{typo(x.replaceAll('{prenom}', 'Léa'))}</p>)}</blockquote>
+      <div>{p.paragraphes.map((x) => <p>{typo(x)}</p>)}</div>
+    </div>
+  </div>
+  <section class="section apercus"><div class="cadre">
+    <h2>À quoi ressemble la chasse</h2>
+    <ul>
+      <li><img src={`/images/apercu/${u.id}-1.webp`} width="560" height="792" loading="lazy" alt={`Affiche de la chasse au trésor ${u.nom}`} /></li>
+      <li><img src={`/images/apercu/${u.id}-3.webp`} width="560" height="792" loading="lazy" alt="Deux cartes énigmes à découper" /></li>
+      <li><img src={`/images/apercu/${u.id}-4.webp`} width="560" height="792" loading="lazy" alt="Deux autres cartes énigmes" /></li>
+      <li><img src={`/images/apercu/${u.id}-6.webp`} width="560" height="792" loading="lazy" alt="Quatre invitations assorties" /></li>
+    </ul>
+  </div></section>
+  <div class="cadre section">
+    <h2>Tout de suite, sans rien régler</h2>
+    <p style="max-width: 60ch">Ces PDF gratuits utilisent des cachettes que l’on trouve partout : le canapé, le frigo, un lit. Pour vos propres cachettes, passez par le créateur.</p>
+    <Telechargements univers={u.id} />
+    <div class="trio">
+      <div><DessinSvg dessin={EMBLEMES[u.id].tresor} taille={76} /><h2>Que mettre dans le trésor ?</h2><ul>{p.tresor.map((x) => <li>{typo(x)}</li>)}</ul></div>
+      <div><DessinSvg dessin={EMBLEMES[u.id].motifs[0]} taille={76} /><h2>Créer l’ambiance</h2><ul>{p.ambiance.map((x) => <li>{typo(x)}</li>)}</ul></div>
+      <div><DessinSvg dessin={EMBLEMES[u.id].motifs[1]} taille={76} /><h2>Pour le goûter</h2><p>{typo(p.gouter)}</p></div>
+    </div>
+    <h2>Des défis entre deux énigmes</h2>
+    <ul class="defis">{u.defis.map((d) => <li>{typo(d)}</li>)}</ul>
+  </div>
+  <Appel univers={u.id} titre={`${typo(u.salut)}`} texte="Dites-nous où sont vos cachettes, l’histoire et les énigmes suivent." lien={`/creer?theme=${u.id}`} bouton="Commencer cette aventure" />
+  <nav class="cadre autres" aria-label="Autres thèmes"><h2>Les autres thèmes</h2><ul>{autres.map((x) => <li><a href={`/theme/${x.id}`}>{x.nom}</a></li>)}</ul></nav>
+</Page>
+<style>
+  .hero { background: var(--fond); border-bottom: var(--trait) solid var(--encre); overflow: hidden; }
+  .hero .cadre { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+  .hero .cadre > div { padding-block: clamp(1.6rem, 4vw, 3.4rem); }
+  .hero h1 { margin: 1.1rem 0 1rem; max-width: 14ch; } .hero .chapo { max-width: 42ch; margin-bottom: 1.6rem; }
+  .hero :global(svg) { height: auto; align-self: end; margin-bottom: -14px; }
+  @media (max-width: 800px) { .hero .cadre { grid-template-columns: 1fr; } .hero :global(svg) { width: 190px; justify-self: center; } .hero .cadre > div { padding-bottom: .4rem; } }
+  .histoire { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.4rem, 4vw, 3.6rem); margin-top: 1.4rem; }
+  blockquote { margin: 0; font-family: var(--lecture); font-size: 1.12rem; border: var(--trait) solid var(--encre); border-radius: var(--r); padding: 1.4rem 1.6rem .5rem; }
+  @media (max-width: 800px) { .histoire { grid-template-columns: 1fr; } }
+  .apercus { background: var(--voile); }
+  .apercus ul { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; } .apercus li { margin: 0; }
+  .apercus img { width: 100%; height: auto; border: 1.5px solid var(--encre); border-radius: 4px; }
+  @media (max-width: 800px) { .apercus ul { grid-template-columns: 1fr 1fr; gap: .8rem; } }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin: 3.4rem 0; }
+  .trio h2 { font-size: 1.35rem; margin: .8rem 0 .6rem; }
+  @media (max-width: 800px) { .trio { grid-template-columns: 1fr; gap: 1.8rem; } }
+  .defis { columns: 2; column-gap: 2.6rem; margin-top: 1rem; } .defis li { break-inside: avoid; margin-bottom: .5rem; }
+  @media (max-width: 640px) { .defis { columns: 1; } }
+  .autres { padding-block: 2.4rem 3rem; } .autres h2 { font-size: 1.3rem; } .autres ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: 0; margin: .7rem 0 0; } .autres a { font-weight: 600; display: inline-block; padding: .4rem 0; }
+</style>

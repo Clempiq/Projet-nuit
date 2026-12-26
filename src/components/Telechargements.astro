@@ -1,0 +1,32 @@
+---
+import { UNIVERS } from '../contenu/univers';
+import { DessinSvg } from '../dessins/Dessin';
+import { portrait } from '../dessins/mascotte';
+import type { UniversId } from '../contenu/types';
+interface Props { ages?: { slug: string; nom: string }[]; univers?: UniversId }
+const TOUS = [{ slug: '5-ans', nom: '4-6 ans' }, { slug: '8-ans', nom: '7-9 ans' }, { slug: '10-ans', nom: '10-12 ans' }];
+const { ages = TOUS, univers } = Astro.props;
+const liste = UNIVERS.filter((u) => !univers || u.id === univers);
+---
+<ul class="tel">
+  {liste.map((u) => (
+    <li>
+      <DessinSvg dessin={portrait(u.id)} cadre="0 -26 100 106" taille={74} />
+      <div>
+        <h3>{univers ? 'À télécharger' : u.nom}</h3>
+        <p>{u.titre}</p>
+        <div class="boutons">
+          {ages.map((a) => <a href={`/pdf/chasse-au-tresor-${u.id}-${a.slug}.pdf`} download>PDF {a.nom}<span class="invisible">, thème {u.nom}</span></a>)}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .tel { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 0 2.4rem; }
+  .tel li { display: grid; grid-template-columns: 74px 1fr; gap: 1rem; align-items: center; padding: 1.1rem 0; border-top: 2px solid var(--filet); margin: 0; }
+  .tel p { margin: .1rem 0 .55rem; line-height: 1.35; color: var(--encre-doux); }
+  .boutons { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .boutons a { border: 2px solid var(--encre); border-radius: 999px; padding: .5rem .85rem; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; font-size: .9375rem; text-decoration: none; }
+  .boutons a:hover { background: var(--soleil); color: var(--encre); }
+</style>

@@ -1,0 +1,54 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+const donnees = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Organiser une chasse au trésor à la maison', inLanguage: 'fr', author: { '@type': 'Organization', name: 'Farfouillo' }, mainEntityOfPage: `${Astro.site!.href}organiser-une-chasse-au-tresor` };
+---
+<Page titre="Organiser une chasse au trésor à la maison : le guide simple | Farfouillo" description="Comment organiser une chasse au trésor à la maison : nombre d’étapes, cachettes, équipes, durée selon l’âge et erreurs à éviter. Le guide pas à pas." donnees={donnees}>
+  <article class="etroit article" style="padding-bottom: 4rem">
+    <p class="fil"><a href="/">Accueil</a> › Organiser une chasse au trésor</p>
+    <h1 style="margin: 1.4rem 0 1.1rem">Organiser une chasse au trésor à la maison</h1>
+    <p class="chapo">Une bonne chasse tient en une phrase : chaque indice mène à l’endroit où se trouve le suivant. Tout le reste, c’est du décor, et le décor peut attendre.</p>
+
+    <h2>Commencez par la fin</h2>
+    <p>Choisissez d’abord la cachette du trésor. Il faut un endroit assez grand, que personne n’ouvrira par hasard avant le jeu. La machine à laver est imbattable : on n’y pense jamais, et elle ferme.</p>
+    <p>Remontez ensuite la piste. Le dernier indice mène au trésor, l’avant-dernier mène au dernier, et ainsi de suite jusqu’à la carte que vous donnerez en main propre. Dans ce sens, impossible de se tromper.</p>
+
+    <h2>Combien d’étapes, combien de temps ?</h2>
+    <table>
+      <thead><tr><th scope="col">Âge</th><th scope="col">Étapes</th><th scope="col">Durée</th></tr></thead>
+      <tbody><tr><td>4 à 6 ans</td><td>4 à 6</td><td>15 à 25 minutes</td></tr><tr><td>7 à 9 ans</td><td>6 à 9</td><td>30 à 45 minutes</td></tr><tr><td>10 à 12 ans</td><td>8 à 12</td><td>45 à 70 minutes</td></tr></tbody>
+    </table>
+    <p>Ce sont des ordres de grandeur. Un groupe de huit va plus vite qu’un duo sur les énigmes, et beaucoup moins vite dans les escaliers.</p>
+
+    <h2>Bien choisir les cachettes</h2>
+    <ul>
+      <li><strong>Alternez les pièces.</strong> Deux cartes dans la même chambre, et la seconde sera trouvée par accident.</li>
+      <li><strong>Restez à hauteur d’enfant.</strong> Dès qu’il faut grimper, quelqu’un grimpera mal.</li>
+      <li><strong>Regroupez le jardin.</strong> Mettre ses chaussures une fois, c’est amusant. Trois fois, c’est long.</li>
+      <li><strong>Évitez</strong> le four, la cuisinière, les radiateurs, le placard des produits ménagers et tout ce qui borde la rue.</li>
+    </ul>
+
+    <h2>Faire participer tout le monde</h2>
+    <p>Dans un groupe, il y a toujours un enfant qui trouve tout et un autre qui n’a rien vu. Deux règles suffisent à rééquilibrer : celui qui ouvre une carte ne lit pas la suivante, et on attend que tout le monde soit arrivé avant de lire.</p>
+    <p>À partir de sept ou huit enfants, faites deux équipes. Donnez-leur les mêmes cachettes dans un ordre différent, avec des cartes de deux couleurs. Elles se croisent, se surveillent, et arrivent presque ensemble.</p>
+
+    <h2>Quand ils sont bloqués</h2>
+    <p>Attendez un peu : trente secondes de silence paraissent interminables aux adultes, pas aux enfants. Ensuite, donnez la pièce, puis la première lettre. Ne donnez la réponse qu’en dernier, et en la faisant deviner à moitié.</p>
+
+    <h2>Les erreurs classiques</h2>
+    <ul>
+      <li>Cacher les cartes la veille, puis en oublier une. Installez tout au dernier moment, le carnet à la main.</li>
+      <li>Lancer la chasse juste après le gâteau. Ils courront, et ce ne sera pas une bonne idée.</li>
+      <li>Prévoir un trésor à se disputer. Préférez des sachets identiques, un par enfant.</li>
+      <li>Expliquer les règles pendant cinq minutes. Racontez l’histoire, donnez la carte, ils comprendront en jouant.</li>
+    </ul>
+
+    <h2>La liste avant le départ</h2>
+    <ol><li>Les cartes sont imprimées, coupées et numérotées.</li><li>Chaque carte est à sa place, la première dans votre poche.</li><li>Le trésor est caché, et le chat ne dort pas dessus.</li><li>Il y a un crayon par enfant ou par équipe.</li><li>Un adulte suit le groupe.</li></ol>
+    <p>Il vous manque les énigmes ? En voici <a href="/enigmes-chasse-au-tresor">près de deux cents, classées par cachette</a>. Et si vous n’avez pas le temps, il y a <a href="/chasse-au-tresor-gratuite-a-imprimer">des PDF gratuits tout prêts</a>.</p>
+  </article>
+  <Appel titre="Ou laissez faire le raton laveur" texte="Ordre des cachettes, énigmes, histoire et réponses : tout se prépare en quelques minutes." />
+</Page>
+<style>
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.2rem; } th { text-align: left; border-bottom: var(--trait) solid var(--encre); } th, td { padding: .6rem .6rem .6rem 0; } td { border-bottom: 2px solid var(--filet); }
+</style>

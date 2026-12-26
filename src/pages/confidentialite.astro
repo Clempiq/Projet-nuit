@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import { PAIEMENT_ACTIF } from '../config';
+---
+<Page titre="Confidentialité | Farfouillo" description="Ce que Farfouillo fait de vos informations : presque rien." indexable={false}>
+  <div class="etroit section article"><h1>Confidentialité</h1>
+    <p class="chapo">En bref : les prénoms, les cachettes et l’adresse de la fête ne quittent pas votre appareil.</p>
+    <h2>Votre chasse</h2><p>Tout est calculé dans votre navigateur, PDF compris. Votre dernière chasse est gardée dans la mémoire du navigateur pour que vous la retrouviez. Effacez les données du site pour la supprimer.</p>
+    <h2>Le lien de partage</h2><p>Il contient votre chasse, prénoms et réponses compris. Quiconque reçoit ce lien peut l’ouvrir. La partie qui contient vos informations suit le signe # et n’est pas transmise à notre hébergeur.</p>
+    <h2>Mesure et cookies</h2><p>Il n’y a ni cookie publicitaire ni outil de suivi. L’hébergeur, Vercel, conserve des journaux techniques (adresse IP, page demandée) nécessaires au fonctionnement et à la sécurité du site.</p>
+    {PAIEMENT_ACTIF && <><h2>Paiement</h2><p>Le paiement se fait sur les pages de Stripe, qui traite vos données bancaires. Nous n’y avons pas accès. Nous vérifions seulement que la commande est réglée.</p></>}
+    <h2>Vos droits</h2><p>Vous pouvez demander l’accès à vos données ou leur suppression, et saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+  </div>
+</Page>

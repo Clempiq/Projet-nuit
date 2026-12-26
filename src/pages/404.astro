@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import { DessinSvg } from '../dessins/Dessin';
+import { CADRE_MASCOTTE, mascotte } from '../dessins/mascotte';
+---
+<Page titre="Page introuvable | Farfouillo" description="Cette page est trop bien cachée." indexable={false}>
+  <div class="etroit section" style="text-align: center">
+    <div style="display: grid; justify-items: center"><DessinSvg dessin={mascotte('detectives')} cadre={CADRE_MASCOTTE} taille={190} /></div>
+    <h1 style="margin: 1rem 0">Trop bien cachée, celle-là</h1>
+    <p class="chapo">Farfouillo a cherché partout, cette page n’existe pas ou a changé d’adresse.</p>
+    <a class="bouton" href="/">Revenir à l’accueil</a>
+  </div>
+</Page>

@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+import Telechargements from '../components/Telechargements.astro';
+import { PAGES_AGE } from '../contenu/pages';
+---
+<Page titre="Chasse au trésor gratuite à imprimer (27 PDF, de 4 à 12 ans) | Farfouillo" description="27 chasses au trésor gratuites à imprimer en PDF : pirates, licornes, dinosaures, détectives… Trois niveaux d’âge, énigmes et réponses, sans inscription.">
+  <div class="cadre">
+    <p class="fil"><a href="/">Accueil</a> › PDF gratuits</p>
+    <div style="padding-block: 1.4rem 1rem">
+      <h1>27 chasses au trésor gratuites à imprimer</h1>
+      <p class="chapo" style="max-width: 60ch; margin-top: 1.1rem">Choisissez un thème et un âge, le PDF se télécharge aussitôt. Pas d’inscription, pas d’adresse e-mail à donner.</p>
+      <p style="max-width: 68ch">Chaque fichier contient l’affiche, la lettre de départ, cinq énigmes, la carte du trésor et le carnet des parents avec les réponses. Les cachettes sont celles que l’on trouve dans presque toutes les maisons. Si l’une d’elles manque chez vous, <a href="/creer">créez la vôtre</a>, c’est gratuit aussi.</p>
+    </div>
+    <Telechargements />
+  </div>
+  <div class="etroit section article">
+    <h2 style="margin-top: 0">Quel niveau choisir ?</h2>
+    <p>Fiez-vous au plus jeune du groupe si un adulte joue avec eux, au plus grand s’ils sont autonomes. Dans le doute, prenez le niveau du dessous : une chasse un peu facile reste une fête, une chasse trop dure devient un devoir.</p>
+    <ul>{PAGES_AGE.map((a) => <li><a href={`/${a.url}`}>{a.ages}</a> : {a.duree.replace(/^\d/, (x) => x)}, {a.etapes}.</li>)}</ul>
+    <h2>Comment s’en servir</h2>
+    <ol><li>Imprimez en A4, en taille réelle et au recto seulement.</li><li>Mettez de côté le carnet des parents, puis coupez les cartes en deux.</li><li>Gardez la carte 1. Cachez les autres en suivant le tableau du carnet.</li><li>Placez le trésor et la carte « Bravo » au dernier endroit.</li><li>Lisez la lettre, donnez la carte 1, et regardez-les partir.</li></ol>
+    <p>Pour l’école, le centre de loisirs ou une fête de famille, vous pouvez imprimer autant d’exemplaires que nécessaire. Merci de ne pas revendre les fichiers.</p>
+  </div>
+  <Appel titre="Et si c’était votre maison ?" texte="Avec le créateur, les énigmes parlent de votre balançoire, de votre baignoire et de votre enfant." />
+</Page>

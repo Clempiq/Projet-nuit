@@ -1,0 +1,34 @@
+---
+import Page from '../layouts/Page.astro';
+import { DessinSvg } from '../dessins/Dessin';
+import { CADRE_MASCOTTE, mascotte } from '../dessins/mascotte';
+---
+<Page titre="Merci ! | Farfouillo" description="Votre accès aux grandes chasses." indexable={false}>
+  <div class="etroit section" style="text-align: center">
+    <div style="display: grid; justify-items: center"><DessinSvg dessin={mascotte('pirates')} cadre={CADRE_MASCOTTE} taille={190} /></div>
+    <h1 id="t" style="margin: 1rem 0" aria-live="polite">On vérifie votre paiement…</h1>
+    <p id="p" class="chapo">Une seconde, le perroquet compte les pièces.</p>
+    <a id="b" class="bouton" href="/creer" hidden>Créer une grande chasse</a>
+  </div>
+</Page>
+<script>
+  import { ouvrirAcces } from '../components/acces';
+  const dire = (t: string, p: string, ok: boolean) => {
+    document.getElementById('t')!.textContent = t; document.getElementById('p')!.textContent = p;
+    const b = document.getElementById('b')!; b.hidden = false; if (!ok) b.textContent = 'Revenir au créateur';
+  };
+  const id = new URLSearchParams(location.search).get('session_id');
+  (async () => {
+    if (!id) return dire('Rien à débloquer ici', 'Cette page s’ouvre toute seule après un paiement.', false);
+    try {
+      const r = await fetch(`/api/acces?session_id=${encodeURIComponent(id)}`);
+      const j = await r.json();
+      if (r.ok && j.paye) {
+        const garde = ouvrirAcces();
+        dire('Merci, les grandes chasses sont à vous !', garde
+          ? 'Ce navigateur s’en souviendra. Gardez l’adresse de cette page en favori : elle débloque aussi vos autres appareils.'
+          : 'Votre navigateur bloque l’enregistrement. Autorisez le stockage du site, puis rechargez cette page.', true);
+      } else dire('Paiement non confirmé', 'Si vous venez de payer, attendez une minute et rechargez la page. Aucun nouveau paiement n’est nécessaire.', false);
+    } catch { dire('La vérification n’a pas abouti', 'Rechargez cette page dans un instant. Votre paiement, lui, n’est pas perdu.', false); }
+  })();
+</script>

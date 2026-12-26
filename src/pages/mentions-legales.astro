@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+---
+<Page titre="Mentions légales | Farfouillo" description="Mentions légales du site Farfouillo." indexable={false}>
+  <div class="etroit section article"><h1>Mentions légales</h1>
+    <h2>Éditeur</h2><p>Site édité par Clément Piquenet, à titre gratuit pendant le lancement.{SITE.contact && <> Contact : <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>.</>}</p>
+    <h2>Hébergeur</h2><p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. <a href="https://vercel.com">vercel.com</a></p>
+    <h2>Contenus</h2><p>Les textes, énigmes, dessins et le personnage Farfouillo sont protégés. Vous pouvez imprimer les chasses autant que vous voulez pour votre famille, votre classe ou votre association. La revente des fichiers n’est pas autorisée.</p>
+  </div>
+</Page>

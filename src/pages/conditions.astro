@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import { PAIEMENT_ACTIF, SITE } from '../config';
+---
+<Page titre="Conditions d’utilisation | Farfouillo" description="Conditions d’utilisation de Farfouillo." indexable={false}>
+  <div class="etroit section article"><h1>Conditions d’utilisation</h1>
+    <h2>Utiliser Farfouillo</h2><p>Le site prépare des chasses au trésor à imprimer pour un usage familial, scolaire ou associatif. Les adultes choisissent les cachettes, vérifient qu’elles sont sans danger et accompagnent les enfants pendant le jeu.</p>
+    {PAIEMENT_ACTIF
+      ? <><h2>Grandes chasses</h2><p>L’accès aux grandes chasses coûte {SITE.prix}, payés une seule fois. Il est disponible aussitôt après le paiement, sur les appareils où vous ouvrez votre page de confirmation.</p></>
+      : <><h2>Prix</h2><p>Pendant le lancement, toutes les chasses sont gratuites. Aucun paiement n’est demandé.</p></>}
+    <h2>Droits d’utilisation</h2><p>Imprimez vos chasses autant de fois que nécessaire. La revente des fichiers ou leur mise en ligne sur un autre site n’est pas autorisée.</p>
+  </div>
+</Page>

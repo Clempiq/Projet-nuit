@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+import { DessinSvg } from '../dessins/Dessin';
+import { CADRE_MASCOTTE, mascotte } from '../dessins/mascotte';
+import { UNIVERS } from '../contenu/univers';
+const idees = UNIVERS.filter((u) => !['paques', 'halloween', 'noel'].includes(u.id));
+---
+<Page titre="Chasse au trésor d’anniversaire à imprimer, au prénom de l’enfant | Farfouillo" description="Une chasse au trésor d’anniversaire à imprimer, au prénom de votre enfant et avec les cachettes de votre maison. Invitations et diplômes assortis.">
+  <section class="hero"><div class="cadre">
+    <div><p class="fil" style="padding: 0; color: inherit"><a href="/">Accueil</a> › Anniversaire</p><h1>La chasse au trésor de son anniversaire</h1>
+      <p class="chapo">Son prénom sur l’affiche, vos cachettes dans les énigmes, des invitations assorties et un diplôme pour chaque copain.</p><a class="bouton" href="/creer">Préparer la fête</a></div>
+    <div class="photos"><img src="/images/apercu/licornes-1.webp" alt="Affiche licorne au prénom d’Inès" width="560" height="792" /><img src="/images/apercu/licornes-6.webp" alt="Invitations assorties" width="560" height="792" /></div>
+  </div></section>
+  <div class="cadre section">
+    <h2>Un thème pour souffler les bougies</h2>
+    <ul class="themes">{idees.map((u) => <li><a href={`/theme/${u.id}`}><DessinSvg dessin={mascotte(u.id)} cadre={CADRE_MASCOTTE} taille={130} /><strong>{u.nom}</strong></a></li>)}</ul>
+  </div>
+  <article class="etroit article" style="padding-bottom: 4rem">
+    <h2 style="margin-top: 0">Le bon moment dans l’après-midi</h2>
+    <p>Placez la chasse une demi-heure après l’arrivée des invités. Les retardataires sont là, les cadeaux sont ouverts ou rangés, et l’énergie est à son maximum. Terminez sur le goûter : si le gâteau est le trésor, l’enchaînement se fait tout seul.</p>
+    <table><tbody>
+      <tr><th scope="row">14 h 30</th><td>Arrivée, jeux libres, on attend tout le monde.</td></tr>
+      <tr><th scope="row">15 h</th><td>Lecture de la lettre, la chasse commence.</td></tr>
+      <tr><th scope="row">15 h 45</th><td>Trésor, diplômes, photo de groupe.</td></tr>
+      <tr><th scope="row">16 h</th><td>Goûter et bougies.</td></tr>
+      <tr><th scope="row">16 h 45</th><td>Jeux calmes en attendant les parents.</td></tr>
+    </tbody></table>
+    <h2>Combien d’invités ?</h2>
+    <p>Une vieille règle de parents conseille autant d’invités que l’âge de l’enfant. Elle fonctionne assez bien pour la chasse au trésor. Au-delà de sept, préparez deux équipes et demandez à un deuxième adulte de suivre la seconde.</p>
+    <h2>Mettre l’enfant à l’honneur, sans le mettre à part</h2>
+    <p>Il connaît la maison mieux que les autres, et trouvera donc plus vite. Donnez-lui un rôle : il lit la lettre, il garde la besace, il ouvre le trésor à la fin. Les autres cherchent, lui raconte.</p>
+    <h2>Un petit sachet pour chacun</h2>
+    <p>Un trésor collectif au milieu et un sachet identique par enfant : tout le monde repart content. Un diplôme à son prénom glissé dedans coûte une feuille de papier et finit souvent sur un mur de chambre.</p>
+  </article>
+  <Appel titre="La fête est dans deux heures ?" texte="Ça suffit. Choisissez, imprimez, cachez, et respirez." />
+</Page>
+<style>
+  .hero { background: var(--rose); border-bottom: var(--trait) solid var(--encre); overflow: hidden; }
+  .hero .cadre { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.4rem; align-items: center; padding-block: clamp(1.6rem, 4vw, 3.2rem); } .hero h1 { margin: 1.1rem 0 1rem; } .hero .chapo { max-width: 40ch; margin-bottom: 1.6rem; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .photos img { width: 100%; height: auto; border: 1.5px solid var(--encre); border-radius: 4px; } .photos img:last-child { margin-top: 2.4rem; }
+  .themes { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; } .themes li { margin: 0; } .themes a { text-decoration: none; display: grid; justify-items: center; gap: .5rem; } .themes strong { font: 400 1.15rem var(--titre); } .themes :global(svg) { width: 100%; height: auto; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.2rem; } th { text-align: left; white-space: nowrap; width: 6.5rem; } th, td { padding: .6rem 0; border-bottom: 2px solid var(--filet); }
+  @media (max-width: 800px) { .hero .cadre { grid-template-columns: 1fr; } .themes { grid-template-columns: repeat(3, 1fr); } }
+</style>

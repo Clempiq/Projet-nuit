@@ -1,0 +1,137 @@
+---
+import Page from '../layouts/Page.astro';
+import Maison from '../components/Maison';
+import Appel from '../components/Appel.astro';
+import { DessinSvg } from '../dessins/Dessin';
+import { CADRE_MASCOTTE, mascotte } from '../dessins/mascotte';
+import { UNIVERS } from '../contenu/univers';
+import { QUESTIONS_ACCUEIL } from '../contenu/pages';
+import { PAIEMENT_ACTIF, SITE } from '../config';
+const donnees = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Farfouillo', url: Astro.site!.href, applicationCategory: 'GameApplication', operatingSystem: 'Web', inLanguage: 'fr',
+    description: 'Générateur de chasses au trésor à imprimer, adaptées aux cachettes de la maison.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: QUESTIONS_ACCUEIL.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const pages = [
+  { n: 1, alt: 'Affiche au prénom de l’enfant', t: 'L’affiche', d: 'À scotcher sur la porte, au prénom de l’enfant.' },
+  { n: 2, alt: 'Tableau des cachettes et des réponses', t: 'Le carnet des parents', d: 'Où cacher chaque carte, la réponse, un coup de pouce.' },
+  { n: 3, alt: 'Deux cartes énigmes à découper', t: 'Les cartes énigmes', d: 'Deux par feuille, à couper et à cacher.' },
+  { n: 5, alt: 'Diplômes à remettre à la fin', t: 'Les diplômes', d: 'Un par enfant, pour finir en beauté.' },
+];
+---
+<Page titre="Chasse au trésor à imprimer, écrite pour votre maison | Farfouillo" description="Cochez vos cachettes, choisissez un thème : Farfouillo écrit les énigmes et prépare une chasse au trésor à imprimer pour vos enfants, de 4 à 12 ans." donnees={donnees}>
+  <section class="hero">
+    <div class="cadre">
+      <div class="mots">
+        <h1>La chasse au trésor qui connaît votre maison</h1>
+        <p class="chapo">Cochez vos vraies cachettes, choisissez un thème. Farfouillo écrit les énigmes et prépare le PDF à imprimer.</p>
+        <p class="gestes"><a class="bouton" href="/creer">Créer ma chasse gratuite</a><a href="/chasse-au-tresor-gratuite-a-imprimer">ou prendre un PDF tout prêt</a></p>
+        <p class="petit rassure">Sans inscription, de 4 à 12 ans.</p>
+      </div>
+      <div class="vitrine"><Maison client:load /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cadre">
+      <h2>Prête avant que le gâteau refroidisse</h2>
+      <ol class="trois">
+        <li><strong>Vous choisissez</strong>L’âge, l’univers, et ce qu’il y a chez vous : le frigo, le canapé, la niche du chien.</li>
+        <li><strong>Vous imprimez</strong>Chaque énigme mène à la cachette suivante. Relisez, changez-en une, imprimez.</li>
+        <li><strong>Vous cachez</strong>Le carnet des parents dit où poser chaque carte. Cinq minutes, et le jeu commence.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section livret">
+    <div class="cadre">
+      <h2>Un vrai livret, pas une liste de questions</h2>
+      <p class="intro">Tout est au format A4, prêt à couper en deux. Peu d’encre, de grandes lettres, et une police pensée pour les enfants qui apprennent à lire.</p>
+      <ul class="feuilles">
+        {pages.map((p) => (
+          <li><img src={`/images/apercu/pirates-${p.n}.webp`} width="560" height="792" loading="lazy" alt={p.alt} /><h3>{p.t}</h3><p>{p.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cadre">
+      <h2>Neuf histoires, un raton laveur</h2>
+      <ul class="univers">
+        {UNIVERS.map((u) => (
+          <li><a href={`/theme/${u.id}`}><DessinSvg dessin={mascotte(u.id)} cadre={CADRE_MASCOTTE} taille={150} /><h3>{u.nom}</h3><p>{u.accroche}</p></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tarifs">
+    <div class="cadre">
+      <h2>Petite chasse ou grande chasse ?</h2>
+      <div class="deux">
+        <div class="offre">
+          <h3>La petite chasse</h3><p class="prix">Gratuite</p>
+          <ul><li>Jusqu’à 5 étapes, dans votre maison</li><li>Les neuf univers et les trois âges</li><li>Devinettes et un casse-tête</li><li>Affiche, lettre et carnet des parents</li></ul>
+          <a class="bouton clair" href="/creer">Commencer</a>
+        </div>
+        <div class="offre grande">
+          <h3>La grande chasse</h3>
+          <p class="prix">{PAIEMENT_ACTIF ? <>{SITE.prix} <small>une seule fois</small></> : <>Offerte <small>pendant le lancement</small></>}</p>
+          <ul><li>Jusqu’à 12 étapes</li><li>Treize sortes d’énigmes : codes, morse, labyrinthes, mots mêlés…</li><li>Deux équipes, deux parcours, un seul trésor</li><li>Vos propres cachettes</li><li>Invitations et diplômes aux prénoms des enfants</li></ul>
+          <a class="bouton" href="/creer">{PAIEMENT_ACTIF ? 'Essayer d’abord' : 'En profiter'}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="etroit">
+      <h2 style="margin-bottom: 1.2rem">Les questions des parents</h2>
+      {QUESTIONS_ACCUEIL.map(([q, a]) => <details class="question"><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+  <Appel titre="Quelqu’un a caché quelque chose chez vous" texte="Il ne reste qu’à choisir où. La première chasse est gratuite, et la suivante aussi." />
+</Page>
+
+<style>
+  .hero { background: var(--soleil); border-bottom: var(--trait) solid var(--encre); padding-block: clamp(2rem, 5vw, 4rem) clamp(2.4rem, 5vw, 4rem); }
+  .hero .cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1.8rem, 4vw, 4rem); align-items: center; }
+  .hero .chapo { margin: 1.2rem 0 1.6rem; max-width: 34ch; }
+  .gestes { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0; }
+  .gestes a:last-child { font-weight: 700; text-decoration-color: var(--encre); padding-block: .5rem; }
+  .gestes a:last-child:hover { color: var(--encre); text-decoration-thickness: 4px; }
+  .rassure { margin: .9rem 0 0; }
+  @media (max-width: 900px) { .hero .cadre { grid-template-columns: minmax(0, 1fr); } }
+
+  .trois { list-style: none; counter-reset: p; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; }
+  .trois li { counter-increment: p; margin: 0; }
+  .trois li::before { content: counter(p); display: grid; place-items: center; width: 56px; height: 56px; border: var(--trait) solid var(--encre); border-radius: 50%; font: 400 1.7rem/1 var(--titre); padding-bottom: .1em; margin-bottom: .9rem; background: var(--menthe); }
+  .trois li:nth-child(2)::before { background: var(--rose); } .trois li:nth-child(3)::before { background: var(--ciel); }
+  .trois strong { display: block; font: 400 1.35rem/1.2 var(--titre); margin-bottom: .3rem; }
+  @media (max-width: 800px) { .trois { grid-template-columns: 1fr; gap: 1.6rem; } .trois li { display: grid; grid-template-columns: 56px 1fr; column-gap: 1rem; } .trois li::before { grid-row: 1 / 3; margin: 0; } }
+
+  .livret { background: var(--ciel); border-block: var(--trait) solid var(--encre); }
+  .intro { max-width: 58ch; margin: .8rem 0 0; font-size: 1.12rem; }
+  .feuilles { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+  .feuilles li { margin: 0; }
+  .feuilles img { width: 100%; height: auto; border: 1.5px solid var(--encre); border-radius: 4px; background: #fff; margin-bottom: .9rem; }
+  .feuilles p { margin: .15rem 0 0; line-height: 1.45; }
+  @media (max-width: 800px) { .feuilles { grid-template-columns: repeat(2, 1fr); gap: 1.4rem 1rem; } }
+
+  .univers { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2.2rem 1.4rem; }
+  .univers li { margin: 0; }
+  .univers a { display: block; text-decoration: none; }
+  .univers a :global(svg) { height: auto; transition: translate .18s; }
+  .univers a:hover { color: inherit; } .univers a:hover :global(svg) { translate: 0 -6px; } .univers a:hover h3 { text-decoration: underline; text-decoration-color: var(--tomate); text-underline-offset: .15em; }
+  .univers h3 { margin-top: .6rem; } .univers p { margin: .15rem 0 0; line-height: 1.4; color: var(--encre-doux); }
+  @media (max-width: 640px) { .univers { grid-template-columns: repeat(3, 1fr); gap: 1.4rem .7rem; text-align: center; } .univers p { display: none; } .univers h3 { font-size: 1.02rem; } }
+
+  .tarifs { background: var(--voile); }
+  .deux { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.4rem; margin-top: 2rem; align-items: stretch; }
+  .offre { background: #fff; border: var(--trait) solid var(--encre); border-radius: var(--r); padding: 1.6rem 1.7rem 1.8rem; display: flex; flex-direction: column; align-items: flex-start; }
+  .offre.grande { background: var(--menthe); }
+  .prix { font: 400 2.2rem/1.1 var(--titre); margin: .5rem 0 .9rem; } .prix small { font: 600 1rem var(--texte); }
+  .offre ul { margin: 0 0 1.5rem; } .offre li { margin-bottom: .35rem; } .offre .bouton { margin-top: auto; }
+  @media (max-width: 800px) { .deux { grid-template-columns: 1fr; } }
+</style>
