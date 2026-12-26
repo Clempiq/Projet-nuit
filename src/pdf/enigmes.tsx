@@ -29,7 +29,7 @@ const Signe = ({ i, t }: { i: number; t: number }) => {
   const g = SIGNES[i];
   return (
     <Svg viewBox="0 0 24 24" style={{ width: t, height: t }}>
-      <Path d={g.d} fill={g.p ? K.encre : 'none'} stroke={K.encre} strokeWidth={2} strokeLineCap="round" strokeLineJoin="round" />
+      <Path d={g.d} fill={g.p ? K.encre : 'none'} stroke={K.encre} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );
 };
@@ -102,7 +102,7 @@ export function EnigmePdf({ e, niveau, teinte }: { e: Enigme; niveau: Niveau; te
           <Consigne>Un seul chemin sort du labyrinthe. Où mène-t-il ?</Consigne>
           <Svg viewBox={`0 0 ${W + 28} ${H + 20}`} style={{ width: W + 28, height: H + 20 }}>
             <Path d={`M${ex - 5} 2L${ex + 5} 2L${ex} 10Z`} fill={K.tomate} />
-            <Path d={traits.join('')} stroke={K.encre} strokeWidth={niveau === 'petits' ? 2.4 : 1.7} strokeLineCap="round" fill="none" />
+            <Path d={traits.join('')} stroke={K.encre} strokeWidth={niveau === 'petits' ? 2.4 : 1.7} strokeLinecap="round" fill="none" />
           </Svg>
           <View style={{ width: W + 28, height: vig + 16, position: 'relative' }}>
             {e.sorties.map((so, i) => (

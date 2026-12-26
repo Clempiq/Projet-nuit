@@ -37,14 +37,14 @@ export function DessinPdf({ dessin, taille, hauteur, cadre = '0 0 100 100', ombr
     <Svg viewBox={cadre} style={{ width: taille, height: hauteur ?? taille, ...style }}>
       {ombre
         ? dessin.map((f, i) => (
-          <Path key={i} d={f.d} fill={f.m === 'l' && !f.d.includes('Z') ? 'none' : K.encre} stroke={K.encre} strokeWidth={f.e ?? TRAIT} strokeLineCap="round" strokeLineJoin="round" />
+          <Path key={i} d={f.d} fill={f.m === 'l' && !f.d.includes('Z') ? 'none' : K.encre} stroke={K.encre} strokeWidth={f.e ?? TRAIT} strokeLinecap="round" strokeLinejoin="round" />
         ))
         : dessin.map((f, i) => (
           <G key={i}>
             {f.m === 'b' ? <Path d={f.d} fill={K.papier} /> : null}
             {f.m === 'b' ? <G transform={`translate(${DECALAGE}, ${DECALAGE})`}><Path d={f.d} fill={K[f.c!]} /></G> : null}
             {f.m === 'f' ? <Path d={f.d} fill={K[f.c!]} /> : null}
-            {f.m !== 'f' ? <Path d={f.d} fill="none" stroke={K.encre} strokeWidth={f.e ?? TRAIT} strokeLineCap="round" strokeLineJoin="round" /> : null}
+            {f.m !== 'f' ? <Path d={f.d} fill="none" stroke={K.encre} strokeWidth={f.e ?? TRAIT} strokeLinecap="round" strokeLinejoin="round" /> : null}
           </G>
         ))}
     </Svg>
