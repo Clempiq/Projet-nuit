@@ -1,0 +1,65 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+import Liste from '../components/ListeAReponses.astro';
+import '../styles/outil.css';
+import { OUTILS } from '../contenu/outils';
+/** [énigme, lieu, où glisser le papier] */
+type E = [string, string, string];
+const lots: { id: string; nom: string; age: string; liste: E[] }[] = [
+  { id: 'maison', nom: 'À la maison', age: 'pour une soirée', liste: [
+    ['On me consulte vingt fois par soirée sans avoir faim, juste au cas où le contenu aurait changé.', 'Le réfrigérateur', 'derrière la moutarde'],
+    ['J’ai été montée un dimanche, avec une notice sans un mot et une vis en trop. Depuis, je porte ta culture générale.', 'La bibliothèque', 'dans un livre que personne n’a fini'],
+    ['Je promets « encore cinq minutes » tous les matins, et je mens tous les matins.', 'Le réveil', 'dessous'],
+    ['Je suis plein de choses « qui peuvent servir ». Des piles mortes, une clé sans serrure, trois élastiques.', 'Le tiroir fourre-tout', 'tout au fond, évidemment'],
+    ['J’avale deux chaussettes et je n’en rends qu’une. Je n’ai jamais avoué.', 'La machine à laver', 'scotché sur le côté'],
+    ['Je dis la vérité tous les jours, et c’est moi que l’on accuse.', 'La balance', 'dessous'],
+    ['On m’a rangé cent fois. J’ai vingt boîtes, douze couvercles, et aucun ne va avec aucune.', 'Le placard des boîtes en plastique', 'dans une boîte, si possible fermée'],
+    ['Elle est au courant de tout, elle écoute sans rien dire, et elle meurt si tu l’aimes trop.', 'La plante verte', 'dans le cache-pot'],
+    ['On m’a acheté avec de grandes résolutions en janvier. Depuis, je sèche tes chemises.', 'Le vélo d’appartement', 'sous la selle'],
+    ['Je contiens tous les pays du monde, et seulement les trois mêmes recettes.', 'L’étagère à épices', 'derrière le cumin'],
+  ] },
+  { id: 'dehors', nom: 'En ville et dehors', age: 'pour une équipe', liste: [
+    ['Tu me donnes tes mots, je les garde jusqu’à la levée. On m’écrit moins, mais je reste jaune.', 'La boîte aux lettres de la rue', 'à lire devant, sans rien coller dessus'],
+    ['Je suis en pierre, je porte un nom que personne ne lit, et les pigeons me coiffent.', 'La statue de la place', 'l’indice est sur la plaque : comptez les lettres du nom'],
+    ['J’ai des dates, des noms et une seule histoire. On se tait devant moi le 11 novembre.', 'Le monument aux morts', 'relevez une date, sans rien y déposer'],
+    ['On me traverse sans me mouiller. Les amoureux m’alourdissent de cadenas.', 'Le pont', 'comptez les arches ou les lampadaires'],
+    ['Je tourne la tête à tout le monde, je donne l’heure à ceux qui la cherchent et la sonne à ceux qui dorment.', 'Le clocher', 'notez l’heure exacte de votre arrivée'],
+    ['On vient chez moi pour un café et on en repart avec les nouvelles de tout le quartier.', 'Le bistrot du coin', 'auprès du patron, s’il est d’accord'],
+    ['Je suis gratuite, je suis silencieuse, et je te réclame des comptes au bout de trois semaines.', 'La bibliothèque municipale', 'à l’accueil, avec leur accord'],
+  ] },
+  { id: 'souvenirs', nom: 'Pour un couple ou une amie', age: 'à personnaliser', liste: [
+    ['Nous n’étions pas encore « nous ». Tu portais [ce vêtement] et j’ai fait semblant de ne pas te remarquer.', 'Le lieu de la rencontre', 'une photo de ce jour-là'],
+    ['Ici, l’un de nous a dit « on ne reste que cinq minutes ». C’était il y a [nombre] ans.', 'Le premier appartement, ou le premier bar', 'devant la porte'],
+    ['Je t’ai vue rire, pleurer et chanter faux. Je sens le sapin et j’ai toujours un ticket de caisse entre les sièges.', 'La voiture', 'dans la boîte à gants'],
+    ['Je suis ta deuxième maison. On y connaît ton prénom, ta commande et presque tous tes secrets.', 'Son café préféré', 'auprès du serveur, avec son accord'],
+    ['Nous y sommes tous, même ceux qui avaient les yeux fermés.', 'L’album photo', 'à la page du souvenir le plus drôle'],
+    ['Tu ne m’as mise qu’une fois et tu ne me jetteras jamais.', 'La tenue du grand jour', 'dans la housse'],
+  ] },
+];
+const total = lots.reduce((n, l) => n + l.liste.length, 0);
+---
+<Page titre={`Chasse au trésor pour adultes : ${total} énigmes et mode d’emploi | Farfouillo`} description={`${total} énigmes pour une chasse au trésor entre adultes : soirée à la maison, jeu de piste en ville, EVJF, anniversaire ou couple. Avec les lieux et nos conseils.`}>
+  <Liste fil="Chasse pour adultes" h1="Chasse au trésor pour adultes" chapo={`${total} énigmes à recopier ou à détourner, pour une soirée, un anniversaire ou un enterrement de vie de jeune fille. La réponse est toujours un lieu.`} bouton="Voir le lieu"
+    groupes={lots.map((l) => ({ ...l, items: l.liste.map(([q, a, n]) => ({ q: [q], a, note: `(${n})` })) }))} />
+  <article class="etroit section article">
+    <h2 style="margin-top: 0">Ce qui change avec des adultes</h2>
+    <p>Les enfants courent, les adultes négocient. Ils discutent, se trompent avec aplomb et refusent de lâcher une mauvaise piste. Prévoyez deux fois moins d’étapes que vous ne le pensez : six à huit suffisent pour une heure.</p>
+    <p>Autre différence, le trésor compte moins que l’histoire. Une énigme sur un souvenir commun vaut mieux que la plus savante des charades.</p>
+    <h2>Monter le jeu en une soirée</h2>
+    <ol>
+      <li><strong>Choisissez la fin.</strong> Le restaurant, une bouteille au frais, la table dressée dans le jardin.</li>
+      <li><strong>Remontez à l’envers.</strong> La dernière énigme mène à la fin, l’avant-dernière mène à la dernière, et ainsi de suite.</li>
+      <li><strong>Alternez.</strong> Une énigme, un <a href="/message-code-secret">message codé</a>, un souvenir, une photo à refaire. Deux énigmes difficiles de suite, et quelqu’un sort son téléphone.</li>
+      <li><strong>Prévoyez un joker par équipe.</strong> Il s’échange contre un gage, choisi par les autres.</li>
+      <li><strong>Testez avec une personne extérieure.</strong> Ce qui vous semble évident ne l’est jamais.</li>
+    </ol>
+    <h2>Pour un enterrement de vie de jeune fille ou de garçon</h2>
+    <p>Demandez à chaque invité un souvenir avec la future mariée ou le futur marié, et faites-en une étape. La personne fêtée doit deviner qui l’a écrit avant de recevoir l’indice suivant. Pas de gage gênant en public, sauf si elle adore ça.</p>
+    <p>En ville, vérifiez les horaires des lieux, prévenez les commerçants et ne collez rien sur les monuments. Si l’apéritif fait partie du parcours, tout se fait à pied.</p>
+    <h2>Et si vous préférez l’imprimer ?</h2>
+    <p>Notre créateur est pensé pour les enfants, mais le niveau 10-12 ans fait bien transpirer les parents : morse, code César, bataille navale. Choisissez le thème Détectives et remplacez les devinettes qui vous semblent trop sages par les vôtres, chaque carte se modifie.</p>
+  </article>
+  <Appel univers="detectives" titre="L’enquête est ouverte" texte="Codes, énigmes et fausses pistes dans votre propre maison. Il ne manque que les suspects." lien="/creer?theme=detectives&age=grands" bouton="Créer une enquête" />
+  <nav class="cadre voisins" aria-label="Autres jeux à imprimer"><h2>D’autres idées à imprimer</h2><ul>{OUTILS.map((o) => <li><a href={`/${o.url}`}>{o.nom}</a></li>)}</ul></nav>
+</Page>
