@@ -39,3 +39,5 @@ Vercel : la création de projet est refusée au connecteur (403), Clem doit impo
 - [x] /chasse-aux-oeufs (4400/mois, 24), /charades-enfants (1900, 18), /blagues-enfants (2400, 23)
 - [x] Neuf pages de thèmes en anglais (/en/easter-scavenger-hunt 1300, /en/halloween-scavenger-hunt 1900, /en/christmas-scavenger-hunt 2400…)
 - Le dépôt GitHub est PUBLIC (constaté le 27/12 vers 1 h) : aucun secret dedans. Passage en privé : à Clem de décider.
+- [x] /chasse-au-tresor-adulte, /en/riddles-for-kids, neuf épingles Pinterest (marketing/pins)
+- [x] Essai de 440 chasses tirées au hasard : un chevauchement de texte trouvé et corrigé

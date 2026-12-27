@@ -1,18 +1,20 @@
 ---
 /** Liste à dévoiler : devinettes, charades, blagues. Avec un tirage au hasard en tête de page. */
-import { typo } from '../moteur/texte';
+import { typoDe } from '../moteur/texte';
 interface Item { q: string[]; a: string; note?: string }
-interface Props { groupes: { id: string; nom: string; age: string; items: Item[] }[]; h1: string; chapo: string; fil: string; bouton?: string }
-const { groupes, h1, chapo, fil, bouton = 'Voir la réponse' } = Astro.props;
+interface Props { groupes: { id: string; nom: string; age: string; items: Item[] }[]; h1: string; chapo: string; fil: string; bouton?: string; langue?: 'fr' | 'en' }
+const { groupes, h1, chapo, fil, langue = 'fr', bouton = langue === 'en' ? 'Show the answer' : 'Voir la réponse' } = Astro.props;
+const en = langue === 'en';
+const typo = typoDe(langue);
 const premier = groupes[0].items[0];
 ---
 <div class="cadre">
-  <p class="fil"><a href="/">Accueil</a> › <a href="/jeux-a-imprimer">Jeux à imprimer</a> › {fil}</p>
+  <p class="fil">{en ? <a href="/en">Home</a> : <Fragment><a href="/">Accueil</a> › <a href="/jeux-a-imprimer">Jeux à imprimer</a></Fragment>} › {fil}</p>
   <div class="haut">
     <div><h1>{h1}</h1><p class="chapo" style="margin: 1rem 0 0">{chapo}</p></div>
-    <div class="tirage"><p class="t-q" id="t-q">{premier.q.map((l) => <span>{typo(l)}</span>)}</p><p class="t-r" id="t-r" aria-live="polite" hidden>{typo(premier.a)}</p><div><button type="button" class="bouton court" id="t-v">{bouton}</button><button type="button" class="bouton clair court" id="t-n">Une autre</button></div></div>
+    <div class="tirage"><p class="t-q" id="t-q">{premier.q.map((l) => <span>{typo(l)}</span>)}</p><p class="t-r" id="t-r" aria-live="polite" hidden>{typo(premier.a)}</p><div><button type="button" class="bouton court" id="t-v">{bouton}</button><button type="button" class="bouton clair court" id="t-n">{en ? 'Another one' : 'Une autre'}</button></div></div>
   </div>
-  <nav class="sommaire" aria-label="Catégories">{groupes.map((l) => <a href={`#${l.id}`}>{l.nom}</a>)}</nav>
+  <nav class="sommaire" aria-label={en ? 'Categories' : 'Catégories'}>{groupes.map((l) => <a href={`#${l.id}`}>{l.nom}</a>)}</nav>
   {groupes.map((l) => (
     <section id={l.id}><h2>{l.nom} <small>{l.age}</small></h2>
       <ul class="lot">{l.items.map((x) => <li><details><summary>{x.q.map((q) => <span>{typo(q)}</span>)}</summary><p>{typo(x.a)}{x.note && <small> {x.note}</small>}</p></details></li>)}</ul></section>

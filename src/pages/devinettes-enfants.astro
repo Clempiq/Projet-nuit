@@ -8,7 +8,7 @@ import { OUTILS } from '../contenu/outils';
 const total = DEVINETTES.reduce((n, l) => n + l.liste.length, 0);
 const donnees = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: DEVINETTES.flatMap((l) => l.liste).slice(0, 12).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Page titre={`${total} devinettes pour enfants, avec réponses | Farfouillo`} description={`${total} devinettes pour enfants avec leurs réponses cachées : animaux, nourriture, nature, énigmes malignes et blagues. Dès 4 ans, à lire à voix haute.`} donnees={donnees}>
+<Page traduction="/en/riddles-for-kids" titre={`${total} devinettes pour enfants, avec réponses | Farfouillo`} description={`${total} devinettes pour enfants avec leurs réponses cachées : animaux, nourriture, nature, énigmes malignes et blagues. Dès 4 ans, à lire à voix haute.`} donnees={donnees}>
   <Liste fil="Devinettes" h1={`${total} devinettes pour enfants`} chapo="À lire dans la voiture, à table ou dans la salle d’attente. Touchez une devinette pour découvrir la réponse, mais laissez-les chercher un peu."
     groupes={DEVINETTES.map((l) => ({ ...l, items: l.liste.map(([q, a]) => ({ q: [q], a })) }))} />
   <article class="etroit section article">

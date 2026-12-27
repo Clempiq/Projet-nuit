@@ -1,0 +1,20 @@
+---
+import Page from '../../layouts/Page.astro';
+import Appel from '../../components/Appel.astro';
+import Liste from '../../components/ListeAReponses.astro';
+import { RIDDLES } from '../../contenu/en/riddles';
+const total = RIDDLES.reduce((n, l) => n + l.liste.length, 0);
+---
+<Page langue="en" traduction="/devinettes-enfants" titre={`${total} riddles for kids, with answers | Farfouillo`} description={`${total} short riddles for kids aged 4 to 12, with answers you can keep hidden: animals, home, outdoors and tricky ones. Free, and handy in the car.`}>
+  <Liste langue="en" fil="Riddles" h1={`${total} riddles for kids`} chapo="For the car, the dinner table or the waiting room. Tap a riddle to see the answer, but give them time to think first."
+    groupes={RIDDLES.map((l) => ({ ...l, items: l.liste.map(([q, a]) => ({ q: [q], a })) }))} />
+  <article class="etroit section article">
+    <h2 style="margin-top: 0">Getting the most out of a riddle</h2>
+    <p>Count to twenty before you help. It feels long, and that’s where the thinking happens. If nobody finds it, don’t give the answer: give a second clue, such as where the thing lives or what color it is.</p>
+    <p>A wrong answer that fits deserves applause. A child who says that “a cactus” has teeth has understood exactly how riddles work.</p>
+    <h2>Turn it around</h2>
+    <p>From age six, let them write their own. Pick an object on the table and ask three questions: what does it do, what does it look like, what would it complain about? Then say it all in the first person, without naming it.</p>
+    <p>Need riddles that lead somewhere? There are <a href="/en/treasure-hunt-clues">close to two hundred treasure hunt clues here</a>, each written for one hiding place.</p>
+  </article>
+  <Appel titre="Now hide them" texte="Farfouillo turns riddles into a trail around your house, with a treasure at the end." lien="/en/create" bouton="Create my hunt" />
+</Page>
