@@ -152,8 +152,8 @@ function CartePdf({ c, p, teinte, chasse }: { c: Carte; p: Parcours; teinte: Enc
         <EnigmePdf e={c.enigme} niveau={r.niveau} teinte={teinte} langue={r.langue} />
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 8, minHeight: 26 }}>
-        {c.defi ? <Text style={{ fontSize: 10.5, maxWidth: 420, lineHeight: 1.3 }}><Text style={{ fontWeight: 700, color: K.tomate }}>{typo(T.defi)}</Text>{c.defi}</Text> : <Text> </Text>}
-        <Text style={{ fontSize: 7.5, color: '#5A6388' }}>{typo(c.pose ? T.cacher(c.pose.ou) : T.propre)}</Text>
+        {c.defi ? <Text style={{ fontSize: 10.5, flex: 1, paddingRight: 14, lineHeight: 1.3 }}><Text style={{ fontWeight: 700, color: K.tomate }}>{typo(T.defi)}</Text>{c.defi}</Text> : <Text> </Text>}
+        <Text style={{ fontSize: 7.5, maxWidth: 170, textAlign: 'right', lineHeight: 1.3, color: '#5A6388' }}>{typo(c.pose ? T.cacher(c.pose.ou) : T.propre)}</Text>
       </View>
     </View>
   );
