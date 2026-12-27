@@ -127,6 +127,7 @@ export function creerPhoto(r: Alea, p: Photo): Enigme {
   return { type: 'photo', image: p.image, ratio: p.ratio, cols, rangs, ordre };
 }
 
+const initiale = (nom: string) => lettres(nom.replace(/^(l’|le |la |les |un |une |ton |the |a |your )/, ''))[0];
 const court = (c: Cachette, max: number) => (lettres(c.ou).length <= max ? c.ou : c.mot);
 
 export function creerEnigme(t: TypeEnigme, c: Cachette, r: Alea, reg: Reglages, leurres: Cachette[]): Enigme | null {
@@ -230,7 +231,9 @@ export function creerChasse(reglages: Reglages): Chasse {
         enigme,
         defi: !derniere && i % 2 === 1 ? typo(defis[Math.floor(i / 2) % defis.length]) : null,
         coupDePouce: typo(cible.piece === 'perso'
-          ? pouce.sans(cible.mot[0] ?? '?') : pouce.avec(pouce.pieces[cible.piece], cible.mot[0])),
+          ? pouce.sans(cible.mot[0] ?? '?')
+          // On ne souffle la lettre que si le nom courant et le mot codé commencent pareil
+          : pouce.avec(pouce.pieces[cible.piece], initiale(cible.nom) === cible.mot[0] ? cible.mot[0] : '')),
       };
     });
     parcours.push({ nom: reglages.equipes === 2 ? u.equipes[e] : '', indice: e as 0 | 1, cartes });

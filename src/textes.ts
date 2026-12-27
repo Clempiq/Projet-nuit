@@ -33,7 +33,7 @@ const fr = {
   },
   pouce: {
     pieces: { cuisine: 'dans la cuisine', salon: 'dans le salon', chambre: 'dans une chambre', bain: 'dans la salle de bain ou les toilettes', entree: 'du côté de l’entrée', garage: 'du côté de la buanderie ou du garage', jardin: 'dehors' } as Record<string, string>,
-    avec: (p: string, l: string) => `c’est ${p}, ça commence par « ${l} ».`, sans: (l: string) => `ça commence par « ${l} ».`,
+    avec: (p: string, l: string) => (l ? `c’est ${p}, ça commence par « ${l} ».` : `c’est ${p}.`), sans: (l: string) => `ça commence par « ${l} ».`,
     poseLibre: (ou: string) => `Cachez la carte à cet endroit : ${ou}.`,
   },
   ui: {
@@ -91,7 +91,7 @@ const en: typeof fr = {
   },
   pouce: {
     pieces: { cuisine: 'in the kitchen', salon: 'in the living room', chambre: 'in a bedroom', bain: 'in the bathroom', entree: 'near the hallway', garage: 'near the laundry or the garage', jardin: 'outside' },
-    avec: (p, l) => `it’s ${p}, and it starts with “${l}”.`, sans: (l) => `it starts with “${l}”.`, poseLibre: (ou) => `Hide the card here: ${ou}.`,
+    avec: (p, l) => (l ? `it’s ${p}, and it starts with “${l}”.` : `it’s ${p}.`), sans: (l) => `it starts with “${l}”.`, poseLibre: (ou) => `Hide the card here: ${ou}.`,
   },
   ui: {
     attente: 'Farfouillo is packing his bag…', etapes: ['The adventure', 'Hiding places', 'The treasure', 'Print'], suite: ['Choose hiding places', 'Hide the treasure', 'See my hunt'], retour: 'Back',
