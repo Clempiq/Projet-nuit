@@ -1,0 +1,15 @@
+---
+import Theme from '../../layouts/Theme.astro';
+import { SLUG_EN, pageEn } from '../../contenu/en/slugs';
+import { WORLDS } from '../../contenu/en/univers';
+import { INDICES } from '../../contenu/pages';
+import { WORLD_PAGES } from '../../contenu/en/pages';
+export const getStaticPaths = () => WORLDS.map((u) => ({ params: { slug: pageEn(u.id).slice(4, -15) }, props: { u } }));
+const { u } = Astro.props;
+const p = WORLD_PAGES[u.id];
+const autres = WORLDS.filter((x) => x.id !== u.id).map((x) => ({ url: pageEn(x.id), nom: x.nom }));
+---
+<Theme u={u} p={p} langue="en" chemin={pageEn(u.id)} traduction={`/theme/${u.id}`} titrePage={`${p.titre} for kids: free printable clues | Farfouillo`} autres={autres} indices={INDICES[u.id]}>
+  <p slot="pdf" class="pdfs">{['4-6', '7-9', '10-12'].map((a) => <a class="bouton clair court" href={`/pdf/treasure-hunt-${SLUG_EN[u.id]}-ages-${a}.pdf`} download>PDF, ages {a}</a>)}</p>
+</Theme>
+<style>.pdfs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0 0; }</style>

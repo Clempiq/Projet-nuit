@@ -3,7 +3,7 @@ import Page from '../../layouts/Page.astro';
 import { DessinSvg } from '../../dessins/Dessin';
 import { portrait } from '../../dessins/mascotte';
 import { WORLDS } from '../../contenu/en/univers';
-import { SLUG_EN } from '../../contenu/en/slugs';
+import { SLUG_EN, pageEn } from '../../contenu/en/slugs';
 const ages = ['4-6', '7-9', '10-12'];
 ---
 <Page langue="en" traduction="/chasse-au-tresor-gratuite-a-imprimer" titre="Free printable treasure hunts for kids (27 PDFs, ages 4 to 12) | Farfouillo" description="27 free printable treasure hunts for kids: pirates, unicorns, dinosaurs, detectives, Easter, Christmas… Three age levels, with clues and answers. No sign-up.">
@@ -13,7 +13,7 @@ const ages = ['4-6', '7-9', '10-12'];
       <p class="chapo" style="max-width: 60ch; margin-top: 1.1rem">Pick a theme and an age, and the PDF downloads right away. No sign-up, no email address.</p>
       <p style="max-width: 68ch">Each file holds a poster, a letter to read aloud, five clues, a treasure card and an answer sheet for parents. The hiding places are ones you’ll find in almost any home. If one is missing in yours, <a href="/en/create">make your own hunt</a>, that’s free too.</p></div>
     <h2 class="invisible">Choose a theme</h2>
-    <ul class="tel">{WORLDS.map((u) => <li><DessinSvg dessin={portrait(u.id)} cadre="0 -26 100 106" taille={74} /><div><h3>{u.nom}</h3><p>{u.titre}</p><div class="boutons">{ages.map((a) => <a href={`/pdf/treasure-hunt-${SLUG_EN[u.id]}-ages-${a}.pdf`} download>Ages {a}<span class="invisible">, {u.nom} PDF</span></a>)}</div></div></li>)}</ul>
+    <ul class="tel">{WORLDS.map((u) => <li><DessinSvg dessin={portrait(u.id)} cadre="0 -26 100 106" taille={74} /><div><h3><a href={pageEn(u.id)}>{u.nom}</a></h3><p>{u.titre}</p><div class="boutons">{ages.map((a) => <a href={`/pdf/treasure-hunt-${SLUG_EN[u.id]}-ages-${a}.pdf`} download>Ages {a}<span class="invisible">, {u.nom} PDF</span></a>)}</div></div></li>)}</ul>
   </div>
   <div class="etroit section article"><h2 style="margin-top: 0">How to play</h2>
     <ol><li>Print single-sided. On US Letter paper, choose “Fit to page”.</li><li>Put the parents’ page aside and cut the cards in half.</li><li>Keep card 1. Hide the others by following the table.</li><li>Put the treasure and the “Well done” card in the last place.</li><li>Read the letter, hand over card 1, and watch them run.</li></ol>

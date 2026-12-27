@@ -36,3 +36,6 @@ Vercel : la création de projet est refusée au connecteur (403), Clem doit impo
 - [x] Puzzle à partir d’une photo, économie d’encre, étiquettes du trésor
 - [x] Version anglaise (/en)
 - [x] Relecture complète des devinettes françaises
+- [x] /chasse-aux-oeufs (4400/mois, 24), /charades-enfants (1900, 18), /blagues-enfants (2400, 23)
+- [x] Neuf pages de thèmes en anglais (/en/easter-scavenger-hunt 1300, /en/halloween-scavenger-hunt 1900, /en/christmas-scavenger-hunt 2400…)
+- Le dépôt GitHub est PUBLIC (constaté le 27/12 vers 1 h) : aucun secret dedans. Passage en privé : à Clem de décider.

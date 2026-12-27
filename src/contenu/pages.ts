@@ -132,3 +132,10 @@ export const QUESTIONS_ACCUEIL: [string, string][] = [
   ['Et si les enfants restent bloqués ?', 'Le carnet des parents donne la réponse et un coup de pouce pour chaque énigme. Sur la page d’impression, vous pouvez aussi remplacer une énigme ou écrire la vôtre.'],
   ['Je n’ai pas d’imprimante, je fais comment ?', 'Téléchargez le PDF et portez-le sur une clé USB chez un imprimeur, dans une papeterie ou au supermarché. Le noir et blanc fonctionne aussi très bien.'],
 ];
+
+// Six cachettes différentes d'un thème à l'autre, pour que chaque page apporte ses propres énigmes
+export const INDICES: Record<UniversId, string[]> = {
+  pirates: ['baignoire', 'lit', 'escalier', 'arbre', 'valise', 'evier'], dinosaures: ['plante', 'arrosoir', 'aspirateur', 'cabane', 'jouets', 'tapis'], licornes: ['miroir', 'fleurs', 'rideau', 'doudou', 'oreiller', 'balancoire'],
+  espace: ['lampe', 'microondes', 'tele', 'reveil', 'machine', 'telecommande'], detectives: ['armoire', 'photo', 'linge', 'manteau', 'livre', 'horloge'], chevaliers: ['fauteuil', 'porte', 'table', 'balai', 'casserole', 'portail'],
+  paques: ['fleurs', 'arbre', 'lettres', 'arrosoir', 'chaussures', 'fruits'], halloween: ['balai', 'miroir', 'casserole', 'escalier', 'rideau', 'horloge'], noel: ['chaussettes', 'frigo', 'manteau', 'jeux', 'canape', 'coussin'],
+};

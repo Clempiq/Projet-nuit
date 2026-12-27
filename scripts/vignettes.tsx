@@ -5,6 +5,7 @@ import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 import React from 'react';
 import { UNIVERS } from '../src/contenu/univers';
+import { WORLDS } from '../src/contenu/en/univers';
 import type { Niveau } from '../src/contenu/types';
 import { creerChasse, reglagesParDefaut, type Reglages } from '../src/moteur/chasse';
 import { Livret } from '../src/pdf/Livret';
@@ -40,4 +41,13 @@ for (const [i, e] of exemples.entries()) {
   await renderToFile(<Livret chasse={creerChasse(r)} options={{ site, invitations: true, diplomes: true }} />, f);
   const pages = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [f]).toString())![1]);
   await vignettes(f, 'en', [1, 2, 4, 5, pages - 1, pages], 560);
+}
+// Vignettes des pages de thèmes anglaises
+const NOMS = ['Lily', 'Max', 'Ava', 'Noah', 'Mia', 'Theo', 'Ella', 'Sam', 'Zoe'];
+for (const [i, u] of WORLDS.entries()) {
+  const r: Reglages = { ...reglagesParDefaut('en'), univers: u.id, prenom: NOMS[i], niveau: exemples[i].niveau!, formule: 'grande', graine: 60 + i, cachettes: ['frigo', 'canape', 'lit', 'chaussures', 'baignoire', 'bibliotheque', 'plante'], tresor: 'jouets' };
+  const f = `tmp/v/en-${u.id}.pdf`;
+  await renderToFile(<Livret chasse={creerChasse(r)} options={{ site, invitations: true, diplomes: true }} />, f);
+  const pages = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [f]).toString())![1]);
+  await vignettes(f, `en-${u.id}`, [1, 2, 4, 5, pages - 1, pages], 560);
 }

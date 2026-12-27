@@ -4,6 +4,7 @@ import Maison from '../../components/Maison';
 import { DessinSvg } from '../../dessins/Dessin';
 import { CADRE_MASCOTTE, mascotte } from '../../dessins/mascotte';
 import { WORLDS } from '../../contenu/en/univers';
+import { pageEn } from '../../contenu/en/slugs';
 const faq: [string, string][] = [
   ['Is it really free?', 'Yes. The small hunt is free: every theme, three age levels, up to five steps and an answer sheet for parents. There is no sign-up.'],
   ['How do the riddles know my house?', 'You tick your hiding places from a list of about sixty objects, from the fridge to the swing. Each one has its own riddles, written for three age levels. Farfouillo puts them in order and adds a story.'],
@@ -29,7 +30,7 @@ const pages = [[1, 'Poster with the child’s name', 'The poster', 'Tape it to t
   </div></section>
   <section class="section mondes"><div class="cadre">
     <h2>Nine stories, one raccoon</h2>
-    <ul>{WORLDS.map((u) => <li><a href={`/en/create?theme=${u.id}`}><DessinSvg dessin={mascotte(u.id)} cadre={CADRE_MASCOTTE} taille={150} /><h3>{u.nom}</h3><p>{u.accroche}</p></a></li>)}</ul>
+    <ul>{WORLDS.map((u) => <li><a href={pageEn(u.id)}><DessinSvg dessin={mascotte(u.id)} cadre={CADRE_MASCOTTE} taille={150} /><h3>{u.nom}</h3><p>{u.accroche}</p></a></li>)}</ul>
   </div></section>
   <section class="section"><div class="etroit"><h2 style="margin-bottom: 1.2rem">Questions parents ask</h2>{faq.map(([q, a]) => <details class="question"><summary>{q}</summary><p>{a}</p></details>)}</div></section>
   <section class="fin"><div class="cadre"><h2>Somebody hid something in your house</h2><p>All that’s left is to choose where.</p><a class="bouton" href="/en/create">Create my hunt</a></div></section>

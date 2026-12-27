@@ -1,0 +1,103 @@
+---
+/** Page d'un thème, commune au français et à l'anglais. */
+import Page from './Page.astro';
+import Appel from '../components/Appel.astro';
+import { DessinSvg } from '../dessins/Dessin';
+import { CADRE_MASCOTTE, EMBLEMES, mascotte } from '../dessins/mascotte';
+import { OBJETS } from '../dessins/objets';
+import { ENCRES } from '../dessins/outils';
+import { TEINTES } from '../pdf/base';
+import { cachettesDe } from '../contenu/cachettes';
+import type { PageUnivers } from '../contenu/pages';
+import type { Langue, Univers } from '../contenu/types';
+import { typoDe } from '../moteur/texte';
+interface Props { u: Univers; p: PageUnivers & { questions?: [string, string][] }; langue: Langue; chemin: string; traduction: string; titrePage: string; autres: { url: string; nom: string }[]; indices?: string[] }
+const { u, p, langue, chemin, traduction, titrePage, autres, indices = [] } = Astro.props;
+const en = langue === 'en';
+const T = en ? {
+  accueil: 'Home', themes: 'Free PDFs', urlThemes: '/en/free-printable-treasure-hunts', creer: `/en/create?theme=${u.id}`, bouton: `Create my ${u.nom} hunt`, prenom: 'Lily',
+  apercu: 'What the hunt looks like', alt: [`${u.nom} treasure hunt poster`, 'Two clue cards to cut out', 'Two more clue cards', 'Four matching invitations'],
+  direct: 'Print it right now', directTexte: 'These free PDFs use hiding places found in almost any home: the sofa, the fridge, a bed. For your own hiding places, use the hunt maker.',
+  tresor: 'What to put in the treasure', ambiance: 'Setting the mood', gouter: 'For the snack table', defis: 'Challenges between two clues', appel: 'Tell us where your hiding places are. The story and the clues will follow.', commencer: 'Start this adventure', autres: 'Other themes',
+  indices: 'Six clues to borrow', indicesTexte: 'Copy them by hand if you have no printer. Each one leads to the place written underneath.', questions: 'Good to know',
+} : {
+  accueil: 'Accueil', themes: 'Thèmes', urlThemes: '/theme', creer: `/creer?theme=${u.id}`, bouton: `Créer ma chasse ${u.nom}`, prenom: 'Léa',
+  apercu: 'À quoi ressemble la chasse', alt: [`Affiche de la chasse au trésor ${u.nom}`, 'Deux cartes énigmes à découper', 'Deux autres cartes énigmes', 'Quatre invitations assorties'],
+  direct: 'Tout de suite, sans rien régler', directTexte: 'Ces PDF gratuits utilisent des cachettes que l’on trouve partout : le canapé, le frigo, un lit. Pour vos propres cachettes, passez par le créateur.',
+  tresor: 'Que mettre dans le trésor ?', ambiance: 'Créer l’ambiance', gouter: 'Pour le goûter', defis: 'Des défis entre deux énigmes', appel: 'Dites-nous où sont vos cachettes, l’histoire et les énigmes suivent.', commencer: 'Commencer cette aventure', autres: 'Les autres thèmes',
+  indices: 'Six énigmes à emprunter', indicesTexte: 'Recopiez-les à la main si vous n’avez pas d’imprimante. Chacune mène au lieu écrit dessous.', questions: 'Bon à savoir',
+};
+const typo = typoDe(langue);
+const fond = ENCRES[TEINTES[u.id][0]];
+const base = Astro.site!.href.replace(/\/$/, '');
+const image = (n: number) => `/images/apercu/${en ? 'en-' : ''}${u.id}-${n}.webp`;
+const lieux = indices.map((i) => cachettesDe(langue).find((c) => c.id === i)!);
+const donnees: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: T.accueil, item: en ? `${base}/en` : `${base}/` }, { '@type': 'ListItem', position: 2, name: T.themes, item: `${base}${T.urlThemes}` }, { '@type': 'ListItem', position: 3, name: u.nom, item: `${base}${chemin}` }] }];
+---
+<Page langue={langue} traduction={traduction} titre={titrePage} description={p.description} donnees={donnees}>
+  <section class="hero" style={`--fond: ${fond}`}>
+    <div class="cadre">
+      <div>
+        <p class="fil" style="padding: 0; color: inherit"><a href={en ? '/en' : '/'}>{T.accueil}</a> › <a href={T.urlThemes}>{T.themes}</a> › {u.nom}</p>
+        <h1>{p.titre}</h1>
+        <p class="chapo">{p.chapo}</p>
+        <a class="bouton" href={T.creer}>{T.bouton}</a>
+      </div>
+      <DessinSvg dessin={mascotte(u.id)} cadre={CADRE_MASCOTTE} taille={330} />
+    </div>
+  </section>
+  <div class="cadre section">
+    <h2>{typo(u.titre)}</h2>
+    <div class="histoire">
+      <blockquote>{u.intro.map((x) => <p>{typo(x.replaceAll('{prenom}', T.prenom))}</p>)}</blockquote>
+      <div>{p.paragraphes.map((x) => <p>{typo(x)}</p>)}</div>
+    </div>
+  </div>
+  <section class="section apercus"><div class="cadre">
+    <h2>{T.apercu}</h2>
+    <ul>
+      {[1, 3, 4, 6].map((n, i) => <li><img src={image(n)} width="560" height="792" loading="lazy" alt={T.alt[i]} /></li>)}
+    </ul>
+  </div></section>
+  <div class="cadre section">
+    <h2>{T.direct}</h2>
+    <p style="max-width: 60ch">{T.directTexte}</p>
+    <slot name="pdf" />
+    <div class="trio">
+      <div><DessinSvg dessin={EMBLEMES[u.id].tresor} taille={76} /><h2>{T.tresor}</h2><ul>{p.tresor.map((x) => <li>{typo(x)}</li>)}</ul></div>
+      <div><DessinSvg dessin={EMBLEMES[u.id].motifs[0]} taille={76} /><h2>{T.ambiance}</h2><ul>{p.ambiance.map((x) => <li>{typo(x)}</li>)}</ul></div>
+      <div><DessinSvg dessin={EMBLEMES[u.id].motifs[1]} taille={76} /><h2>{T.gouter}</h2><p>{typo(p.gouter)}</p></div>
+    </div>
+    {lieux.length > 0 && <><h2>{T.indices}</h2><p style="max-width: 60ch">{T.indicesTexte}</p>
+    <ul class="indices">{lieux.map((c) => <li><DessinSvg dessin={OBJETS[c.id]} taille={64} /><div>{c.enigmes.moyens.map((l) => <span>{typo(l)}</span>)}<strong>{c.nom.charAt(0).toUpperCase() + c.nom.slice(1)}</strong></div></li>)}</ul></>}
+    <h2>{T.defis}</h2>
+    <ul class="defis">{u.defis.map((d) => <li>{typo(d)}</li>)}</ul>
+    {p.questions && <><h2 style="margin-top: 3rem">{T.questions}</h2><div class="faq">{p.questions.map(([q, r]) => <div><h3>{typo(q)}</h3><p>{typo(r)}</p></div>)}</div></>}
+  </div>
+  <Appel univers={u.id} titre={`${typo(u.salut)}`} texte={T.appel} lien={T.creer} bouton={T.commencer} />
+  <nav class="cadre autres" aria-label={T.autres}><h2>{T.autres}</h2><ul>{autres.map((x) => <li><a href={x.url}>{x.nom}</a></li>)}</ul></nav>
+</Page>
+<style>
+  .hero { background: var(--fond); border-bottom: var(--trait) solid var(--encre); overflow: hidden; }
+  .hero .cadre { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+  .hero .cadre > div { padding-block: clamp(1.6rem, 4vw, 3.4rem); }
+  .hero h1 { margin: 1.1rem 0 1rem; max-width: 14ch; } .hero .chapo { max-width: 42ch; margin-bottom: 1.6rem; }
+  .hero :global(svg) { height: auto; align-self: end; margin-bottom: -14px; }
+  @media (max-width: 800px) { .hero .cadre { grid-template-columns: 1fr; } .hero :global(svg) { width: 190px; justify-self: center; } .hero .cadre > div { padding-bottom: .4rem; } }
+  .histoire { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.4rem, 4vw, 3.6rem); margin-top: 1.4rem; }
+  blockquote { margin: 0; font-family: var(--lecture); font-size: 1.12rem; border: var(--trait) solid var(--encre); border-radius: var(--r); padding: 1.4rem 1.6rem .5rem; }
+  @media (max-width: 800px) { .histoire { grid-template-columns: 1fr; } }
+  .apercus { background: var(--voile); }
+  .apercus ul { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; } .apercus li { margin: 0; }
+  .apercus img { width: 100%; height: auto; border: 1.5px solid var(--encre); border-radius: 4px; }
+  @media (max-width: 800px) { .apercus ul { grid-template-columns: 1fr 1fr; gap: .8rem; } }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin: 3.4rem 0; }
+  .trio h2 { font-size: 1.35rem; margin: .8rem 0 .6rem; }
+  @media (max-width: 800px) { .trio { grid-template-columns: 1fr; gap: 1.8rem; } }
+  .defis { columns: 2; column-gap: 2.6rem; margin-top: 1rem; } .defis li { break-inside: avoid; margin-bottom: .5rem; }
+  @media (max-width: 640px) { .defis { columns: 1; } }
+  .autres { padding-block: 2.4rem 3rem; } .autres h2 { font-size: 1.3rem; } .autres ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: 0; margin: .7rem 0 0; } .autres a { font-weight: 600; display: inline-block; padding: .4rem 0; }
+  .indices { list-style: none; padding: 0; margin: 1.2rem 0 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 2.6rem; } .indices li { display: grid; grid-template-columns: 64px 1fr; gap: 1.1rem; padding: 1.1rem 0; border-top: 2px solid var(--filet); margin: 0; } .indices span { display: block; font-family: var(--lecture); line-height: 1.5; } .indices strong { display: block; margin-top: .4rem; }
+  .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.4rem 2.6rem; margin-top: 1rem; } .faq p { margin: .3rem 0 0; }
+</style>

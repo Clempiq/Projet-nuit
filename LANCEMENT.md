@@ -2,7 +2,7 @@
 
 ## 1. Mettre en ligne (2 minutes)
 
-1. Ouvrir <https://vercel.com/new/import?s=https://github.com/Clempiq/projet-nuit>
+1. Ouvrir <https://vercel.com/new/import?s=https://github.com/Clempiq/Projet-nuit>
 2. Nommer le projet `farfouillo`, laisser le reste tel quel (Astro est détecté), puis Deploy.
 
 Le site démarre en mode lancement : tout est offert, et Google n'est pas invité à le référencer.
