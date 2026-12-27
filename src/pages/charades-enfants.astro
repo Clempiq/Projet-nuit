@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+import Liste from '../components/ListeAReponses.astro';
+import '../styles/outil.css';
+import { CHARADES } from '../contenu/charades';
+import { OUTILS } from '../contenu/outils';
+const total = CHARADES.reduce((n, l) => n + l.liste.length, 0);
+---
+<Page titre={`${total} charades pour enfants, avec réponses et explications | Farfouillo`} description={`${total} charades pour enfants de 6 à 12 ans, classées par difficulté, avec la réponse et l’explication de chaque syllabe. À lire à voix haute, gratuites.`}>
+  <Liste fil="Charades" h1={`${total} charades pour enfants`} chapo="Mon premier, mon second, mon tout. Lisez à voix haute, laissez les syllabes se coller, et attendez le petit cri de victoire."
+    groupes={CHARADES.map((l) => ({ ...l, items: l.liste.map((x) => ({ q: x.lignes, a: x.reponse, note: `(${x.cle})` })) }))} />
+  <article class="etroit section article">
+    <h2 style="margin-top: 0">Comment expliquer une charade</h2>
+    <p>Commencez par la plus simple : chat et peau. Faites deviner les deux morceaux, puis demandez de les dire très vite, l’un derrière l’autre. « Chat-peau, chat-peau… chapeau ! » Une fois ce déclic passé, ils ne s’arrêtent plus.</p>
+    <p>Prévenez-les que seul le son compte, pas l’orthographe. « Tôt » s’écrit autrement que la fin de « bateau », et c’est justement ce qui est drôle.</p>
+    <h2>Inventer les siennes</h2>
+    <p>Cherchez un mot qui se coupe en deux mots courts : vol et camp, pin et seau, lit et corne. Décrivez chaque morceau sans le nommer, puis donnez un indice sur le tout. À partir de neuf ans, ils en fabriquent de meilleures que les nôtres.</p>
+    <p>Pour les plus petits, préférez les <a href="/devinettes-enfants">devinettes</a>, qui ne demandent pas de découper les mots.</p>
+  </article>
+  <Appel titre="Mon tout est caché dans la maison" texte="Farfouillo cache des énigmes dans vos vraies cachettes, du frigo à la balançoire. Il ne reste qu’à imprimer." />
+  <nav class="cadre voisins" aria-label="Autres jeux à imprimer"><h2>D’autres idées à imprimer</h2><ul>{OUTILS.filter((o) => o.url !== 'charades-enfants').map((o) => <li><a href={`/${o.url}`}>{o.nom}</a></li>)}</ul></nav>
+</Page>

@@ -1,0 +1,53 @@
+/** [premier, second, (troisième), tout, réponse, explication] */
+export interface Charade { lignes: string[]; reponse: string; cle: string }
+const c = (reponse: string, cle: string, ...p: string[]): Charade => ({
+  reponse, cle,
+  lignes: p.map((x, i) => (i === p.length - 1 ? `Mon tout ${x}` : `Mon ${['premier', p.length > 3 ? 'deuxième' : 'second', 'troisième'][i]} ${x}`)),
+});
+export const CHARADES: { id: string; nom: string; age: string; liste: Charade[] }[] = [
+  { id: 'faciles', nom: 'Pour commencer', age: 'dès 6 ans', liste: [
+    c('Le chapeau', 'chat, peau', 'fait miaou.', 'recouvre tout ton corps.', 'se porte sur la tête.'),
+    c('Le lapin', 'là, pain', 'est le contraire d’ici.', 's’achète chez le boulanger.', 'a de grandes oreilles.'),
+    c('La souris', 'sous, riz', 'est le contraire de sur.', 'est un petit grain blanc que l’on mange.', 'adore le fromage.'),
+    c('La fourmi', 'four, mi', 'sert à cuire les gâteaux.', 'est une note de musique, après ré.', 'est minuscule et très travailleuse.'),
+    c('Le château', 'chat, tôt', 'dort toute la journée en ronronnant.', 'est le contraire de tard.', 'est la maison du roi.'),
+    c('L’orange', 'or, ange', 'est un métal jaune et précieux.', 'a des ailes et une auréole.', 'est un fruit, et aussi une couleur.'),
+    c('Le mouton', 'mou, thon', 'est le contraire de dur.', 'est un poisson que l’on met en boîte.', 'nous donne sa laine.'),
+    c('Le bateau', 'bas, tôt', 'est le contraire de haut.', 'est l’heure à laquelle se lèvent les poules.', 'flotte sur l’eau.'),
+    c('Le poisson', 'pois, son', 'est petit, rond et vert, dans ton assiette.', 'entre dans tes oreilles.', 'nage toute sa vie.'),
+    c('La licorne', 'lit, corne', 'est l’endroit où tu dors.', 'pousse sur la tête du rhinocéros.', 'est un cheval magique.'),
+    c('Le ballon', 'bas, long', 'est le contraire de haut.', 'est le contraire de court.', 'rebondit dans la cour.'),
+    c('Le bouton', 'boue, thon', 'salit tes bottes quand il a plu.', 'nage dans la mer et finit dans les sandwichs.', 'ferme ton manteau.'),
+    c('La carotte', 'car, hotte', 'emmène les élèves en sortie.', 'est pleine de cadeaux, sur le dos du Père Noël.', 'est le légume préféré des lapins.'),
+  ] },
+  { id: 'moyennes', nom: 'Un peu plus dures', age: 'dès 8 ans', liste: [
+    c('Le corbeau', 'corps, beau', 'va de la tête aux pieds.', 'est le contraire de laid.', 'est noir et fait croâ.'),
+    c('Le citron', 'scie, tronc', 'coupe le bois.', 'est la partie de l’arbre qui porte les branches.', 'fait faire la grimace.'),
+    c('Le dragon', 'drap, gond', 'se met sur le lit.', 'permet à la porte de tourner.', 'crache du feu.'),
+    c('Le vampire', 'vent, pire', 'fait voler les cerfs-volants.', 'est le contraire de mieux.', 'a de longues dents et sort la nuit.'),
+    c('Le serpent', 'serre, paon', 'abrite les tomates en hiver.', 'fait la roue avec sa queue.', 'rampe en sifflant.'),
+    c('Le rideau', 'riz, dos', 'se mange avec des baguettes.', 'porte ton cartable.', 'cache la fenêtre.'),
+    c('Le pinceau', 'pin, seau', 'garde ses aiguilles tout l’hiver.', 'sert à faire des châteaux de sable.', 'est l’ami des peintres.'),
+    c('La chaussette', 'chaud, sept', 'est le contraire de froid.', 'est le nombre de nains de Blanche-Neige.', 'se perd toujours dans la machine.'),
+    c('Le hibou', 'hi, bout', 'est la moitié d’un rire.', 'est la fin d’une ficelle.', 'ouvre de grands yeux la nuit.'),
+    c('Le pirate', 'pie, rate', 'est un oiseau noir et blanc, un peu voleur.', 'est la femme du rat.', 'cherche des trésors sur les mers.'),
+    c('Le balai', 'balle, haie', 'se lance et se rattrape.', 'est un mur de feuilles autour du jardin.', 'emmène la sorcière.'),
+    c('Le toucan', 'tout, camp', 'est le contraire de rien.', 'est l’endroit où l’on plante les tentes.', 'est un oiseau au bec énorme.'),
+    c('La toupie', 'tout, pie', 'est le contraire de rien.', 'est un oiseau noir et blanc.', 'tourne, tourne, puis tombe.'),
+    c('Le marteau', 'mare, tôt', 'est la piscine des canards.', 'est le contraire de tard.', 'tape sur les clous.'),
+  ] },
+  { id: 'malignes', nom: 'Pour les malins', age: 'dès 10 ans', liste: [
+    c('Le perroquet', 'père, hoquet', 'est le mari de la mère.', 'fait hic, hic, hic.', 'répète tout ce que tu dis.'),
+    c('Le cerveau', 'cerf, veau', 'porte des bois sur la tête.', 'est le petit de la vache.', 'est en train de chercher la réponse.'),
+    c('Le manteau', 'ment, tôt', 'est ce que fait Pinocchio quand son nez s’allonge.', 'est le contraire de tard.', 'se met quand il gèle.'),
+    c('Le chocolat', 'choc, eau, là', 'se produit quand deux objets se cognent.', 'sort du robinet.', 'est le contraire d’ici.', 'fond dans la bouche.'),
+    c('Le cinéma', 'si, nez, mât', 'est la dernière note avant do.', 'est au milieu de la figure.', 'porte la voile du bateau.', 'est une salle toute noire avec un écran géant.'),
+    c('Le pantalon', 'paon, ta, long', 'fait la roue dans le parc.', 'se dit quand une chose est à toi, et féminine.', 'est le contraire de court.', 'a deux jambes, mais ne marche pas tout seul.'),
+    c('Le dindon', 'daim, don', 'ressemble à un petit cerf.', 'est un cadeau que l’on fait sans rien attendre.', 'fait glouglou dans la basse-cour.'),
+    c('Le vertige', 'vert, tige', 'est la couleur de l’herbe.', 'relie la fleur à la terre.', 'te prend en haut d’une échelle.'),
+    c('Le volcan', 'vol, camp', 'est ce que fait l’oiseau dans le ciel.', 'est plein de tentes en été.', 'peut se mettre à fumer.'),
+    c('La boisson', 'bois, son', 'brûle dans la cheminée.', 'se règle avec un bouton sur la radio.', 'se prend quand on a soif.'),
+    c('Le râteau', 'rat, tôt', 'a une longue queue et vit dans les égouts.', 'est le contraire de tard.', 'ramasse les feuilles mortes.'),
+    c('Le couteau', 'cou, tôt', 'est très long chez la girafe.', 'est le contraire de tard.', 'coupe la viande.'),
+  ] },
+];

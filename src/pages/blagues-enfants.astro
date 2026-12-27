@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import Appel from '../components/Appel.astro';
+import Liste from '../components/ListeAReponses.astro';
+import '../styles/outil.css';
+import { BLAGUES } from '../contenu/blagues';
+import { OUTILS } from '../contenu/outils';
+const total = BLAGUES.reduce((n, l) => n + l.liste.length, 0);
+---
+<Page titre={`${total} blagues pour enfants, drôles et sans gros mots | Farfouillo`} description={`${total} blagues courtes pour enfants, à raconter à l’école, à table ou en voiture : animaux, école, nourriture et combles. Sans gros mots, dès 5 ans.`}>
+  <Liste fil="Blagues" h1={`${total} blagues pour enfants`} chapo="Courtes, propres et faciles à retenir. Certaines sont très mauvaises, ce sont souvent les préférées." bouton="Voir la chute"
+    groupes={BLAGUES.map((l) => ({ ...l, items: l.liste.map(([q, a]) => ({ q: [q], a })) }))} />
+  <article class="etroit section article">
+    <h2 style="margin-top: 0">Bien raconter une blague</h2>
+    <p>Le secret tient dans le silence. Posez la question, regardez votre public, comptez jusqu’à trois dans votre tête, puis donnez la chute sans rire le premier. C’est la partie la plus difficile.</p>
+    <p>Vers cinq ou six ans, les enfants racontent la chute avant le début, ou inventent une fin qui n’a aucun sens. Riez quand même : ils apprennent à surprendre.</p>
+    <h2>Une boîte à blagues</h2>
+    <p>Recopiez vos préférées sur des bouts de papier et glissez-les dans un bocal. On en tire une au petit déjeuner, ou on en cache une dans la boîte à goûter. Pour alterner, ajoutez des <a href="/devinettes-enfants">devinettes</a> et des <a href="/charades-enfants">charades</a>.</p>
+  </article>
+  <Appel titre="Et si on jouait pour de vrai ?" texte="Une chasse au trésor dans votre maison, avec un raton laveur, des énigmes et un coffre à trouver." />
+  <nav class="cadre voisins" aria-label="Autres jeux à imprimer"><h2>D’autres idées à imprimer</h2><ul>{OUTILS.filter((o) => o.url !== 'blagues-enfants').map((o) => <li><a href={`/${o.url}`}>{o.nom}</a></li>)}</ul></nav>
+</Page>

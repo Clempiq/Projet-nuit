@@ -1,0 +1,45 @@
+---
+/** Liste à dévoiler : devinettes, charades, blagues. Avec un tirage au hasard en tête de page. */
+import { typo } from '../moteur/texte';
+interface Item { q: string[]; a: string; note?: string }
+interface Props { groupes: { id: string; nom: string; age: string; items: Item[] }[]; h1: string; chapo: string; fil: string; bouton?: string }
+const { groupes, h1, chapo, fil, bouton = 'Voir la réponse' } = Astro.props;
+const premier = groupes[0].items[0];
+---
+<div class="cadre">
+  <p class="fil"><a href="/">Accueil</a> › <a href="/jeux-a-imprimer">Jeux à imprimer</a> › {fil}</p>
+  <div class="haut">
+    <div><h1>{h1}</h1><p class="chapo" style="margin: 1rem 0 0">{chapo}</p></div>
+    <div class="tirage"><p class="t-q" id="t-q">{premier.q.map((l) => <span>{typo(l)}</span>)}</p><p class="t-r" id="t-r" aria-live="polite" hidden>{typo(premier.a)}</p><div><button type="button" class="bouton court" id="t-v">{bouton}</button><button type="button" class="bouton clair court" id="t-n">Une autre</button></div></div>
+  </div>
+  <nav class="sommaire" aria-label="Catégories">{groupes.map((l) => <a href={`#${l.id}`}>{l.nom}</a>)}</nav>
+  {groupes.map((l) => (
+    <section id={l.id}><h2>{l.nom} <small>{l.age}</small></h2>
+      <ul class="lot">{l.items.map((x) => <li><details><summary>{x.q.map((q) => <span>{typo(q)}</span>)}</summary><p>{typo(x.a)}{x.note && <small> {x.note}</small>}</p></details></li>)}</ul></section>
+  ))}
+</div>
+<script>
+  const el = (id: string) => document.getElementById(id)!;
+  const tous = [...document.querySelectorAll('.lot details')];
+  let i = 0;
+  el('t-v').addEventListener('click', () => { el('t-r').hidden = false; el('t-v').hidden = true; el('t-n').focus(); });
+  el('t-n').addEventListener('click', () => {
+    let n = i; while (n === i) n = Math.floor(Math.random() * tous.length); i = n;
+    el('t-q').replaceChildren(...[...tous[i].querySelectorAll('summary span')].map((s) => s.cloneNode(true)));
+    el('t-r').replaceChildren(...[...tous[i].querySelector('p')!.childNodes].map((s) => s.cloneNode(true)));
+    el('t-r').hidden = true; el('t-v').hidden = false;
+  });
+</script>
+<style>
+  .haut { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.4rem, 4vw, 3.4rem); align-items: center; padding-block: 1.4rem 2rem; }
+  .tirage { background: var(--menthe); border: var(--trait) solid var(--encre); border-radius: var(--r); padding: 1.6rem 1.7rem; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; }
+  .t-q { font-family: var(--lecture); font-size: 1.22rem; line-height: 1.5; margin: 0; } .t-q :global(span), summary span { display: block; } .t-r { font: 400 1.6rem/1.2 var(--titre); margin: .6rem 0; } .tirage div { display: flex; gap: .5rem; flex-wrap: wrap; }
+  [hidden] { display: none !important; }
+  .sommaire { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; border-block: 2px solid var(--filet); padding: .5rem 0; } .sommaire a { font-weight: 700; padding: .5rem 0; }
+  section { scroll-margin-top: 90px; } section h2 { margin: 2.8rem 0 1rem; } h2 small { font: 600 1rem var(--texte); color: var(--encre-doux); margin-left: .4rem; }
+  .lot { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 2.6rem; } .lot li { margin: 0; border-top: 2px solid var(--filet); }
+  .lot summary { cursor: pointer; font-family: var(--lecture); font-size: 1.08rem; padding: .95rem 1.8rem .95rem 0; list-style: none; position: relative; } .lot summary::-webkit-details-marker { display: none; }
+  .lot summary::after { content: '?'; position: absolute; right: .2rem; top: .8rem; font: 400 1.3rem/1.3 var(--titre); color: var(--tomate); } .lot details[open] summary::after { content: '!'; }
+  .lot p { font: 400 1.25rem/1.25 var(--titre); margin: 0 0 1rem; } p :global(small) { font: 500 1rem var(--texte); }
+  @media (max-width: 800px) { .haut { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,23 @@
+---
+import Outil from '../layouts/Outil.astro';
+import OutilOeufs from '../components/OutilOeufs';
+---
+<Outil url="chasse-aux-oeufs" titre="Chasse aux œufs : kit gratuit à imprimer et conseils pour Pâques" h1="Une chasse aux œufs sans dispute" chapo="Chaque enfant a son œuf, avec ses couleurs et son motif. Il cherche les siens, laisse ceux des autres, et tout le monde finit avec le même panier."
+  description="Organisez une chasse aux œufs équitable : kit gratuit à imprimer avec un œuf par enfant, des œufs en papier et des panneaux, plus nos conseils par âge."
+  questions={[
+    ['Combien d’œufs prévoir par enfant ?', 'De quatre à six pour les plus petits, de huit à dix à partir de six ans. Au-delà, la fin devient longue, et la digestion aussi.'],
+    ['Que faire s’il pleut ?', 'Jouez dedans avec les œufs en papier, qui ne fondent pas et ne tachent pas. Les enfants les échangent ensuite contre les vrais chocolats.'],
+    ['Comment éviter que les grands prennent tout ?', 'Donnez un motif à chacun, comme dans ce kit, et cachez les œufs des plus grands plus haut et mieux. Les petits trouvent les leurs au ras du sol.'],
+    ['Et les animaux de la maison ?', 'Le chocolat est toxique pour les chiens et les chats. Cachez des œufs en papier dans le jardin, gardez le chocolat à l’intérieur, et comptez les œufs avant et après.'],
+  ]}>
+  <OutilOeufs slot="outil" client:load />
+  <h2 style="margin-top: 0">Pourquoi un motif par enfant ?</h2>
+  <p>Dans une chasse classique, le plus rapide remplit son panier pendant que le plus petit cherche encore ses bottes. Avec un œuf attribué, la vitesse ne compte plus. Mieux : les enfants finissent par s’aider. « Tom, il y en a un à toi derrière l’arrosoir ! »</p>
+  <h2>Où les cacher, selon l’âge</h2>
+  <ul><li><strong>2-3 ans</strong> : posés dans l’herbe, bien visibles. La surprise est de les ramasser.</li><li><strong>4-6 ans</strong> : au pied des arbres, sur les chaises, derrière un pot. On doit en apercevoir un bout.</li><li><strong>7 ans et plus</strong> : dans une botte, sous une feuille, accrochés à une branche basse.</li></ul>
+  <p>Notez les cachettes sur votre téléphone, ou photographiez-les. En juillet, vous serez content de ne pas retrouver le dernier avec la tondeuse.</p>
+  <h2>Pour les plus grands, ajoutez des énigmes</h2>
+  <p>À partir de sept ans, chercher ne suffit plus. Remplacez les œufs éparpillés par <a href="/theme/paques">une chasse au trésor de Pâques</a> : le lapin a oublié où il a mis son grand panier, et chaque énigme mène à la suivante. Le chocolat arrive à la fin, en une seule fois, facile à partager.</p>
+  <h2>La bonne heure</h2>
+  <p>Le matin, avant que le soleil ne ramollisse le chocolat, et après un vrai petit déjeuner. Comptez vingt minutes de chasse, puis une heure de tri, d’échanges et de négociations.</p>
+</Outil>

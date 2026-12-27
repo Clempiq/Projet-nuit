@@ -8,4 +8,5 @@ export const motsMeles = (p: Parameters<typeof O.MotsMeles>[0]) => sortir(<O.Mot
 export const labyrinthes = (p: Parameters<typeof O.Labyrinthes>[0]) => sortir(<O.Labyrinthes {...p} />);
 export const messageCode = (p: Parameters<typeof O.MessageCode>[0]) => sortir(<O.MessageCode {...p} />);
 export const invitations = (p: Parameters<typeof O.Invitations>[0]) => sortir(<O.Invitations {...p} />);
+export const oeufs = (p: Parameters<typeof O.KitOeufs>[0]) => sortir(<O.KitOeufs {...p} />);
 export const carte = (p: Parameters<typeof O.CarteTresor>[0]) => sortir(<O.CarteTresor {...p} />);

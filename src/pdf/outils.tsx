@@ -3,6 +3,7 @@ import type { UniversId } from '../contenu/types';
 import { REPERES } from '../dessins/carte';
 import { CADRE_MASCOTTE, EMBLEMES, mascotte } from '../dessins/mascotte';
 import { OBJETS } from '../dessins/objets';
+import { oeufDe } from '../dessins/oeufs';
 import { DECALAGE, type Dessin } from '../dessins/outils';
 import { creerAlea } from '../moteur/alea';
 import { chemin, creerLabyrinthe, type Enigme, type Labyrinthe } from '../moteur/casse-tetes';
@@ -205,6 +206,59 @@ export function CarteTresor({ ile, nom, vierge }: { ile: Ile; nom: string; vierg
         </Svg>
         {vierge ? <Text style={{ fontSize: 10.5, textAlign: 'center', marginTop: 4 }}>Dessinez vos montagnes, vos forêts, le chemin… et la croix rouge.</Text> : null}
       </Page>
+    </Document>
+  );
+}
+
+/* ---------------------------------------------------------------- Chasse aux œufs */
+export function KitOeufs({ enfants, parEnfant }: { enfants: string[]; parEnfant: number }) {
+  const panneaux: [string, 'g' | 'd' | null][] = [['Par ici les œufs', 'd'], ['Par là aussi !', 'g'], ['Zone de chasse', null], ['Parents gourmands interdits', null]];
+  const oeufs = enfants.flatMap((_, i) => Array.from({ length: parEnfant }, () => i));
+  const pages = Array.from({ length: Math.ceil(oeufs.length / 12) }, (_, k) => oeufs.slice(k * 12, k * 12 + 12));
+  const cartes = Array.from({ length: Math.ceil(enfants.length / 2) }, (_, k) => [k * 2, k * 2 + 1].filter((i) => i < enfants.length));
+  return (
+    <Document title="Kit de chasse aux œufs" language="fr">
+      {cartes.map((duo, k) => (
+        <Page key={`c${k}`} size="A4" style={s.page}>
+          {duo.map((i) => (
+            <View key={i} style={{ height: DEMI, padding: 16 }}>
+              <View style={{ flex: 1, borderWidth: 2, borderColor: K.encre, borderRadius: 14, flexDirection: 'row', alignItems: 'center', padding: 22 }}>
+                <DessinPdf dessin={oeufDe(i)} taille={210} />
+                <View style={{ flex: 1, paddingLeft: 12 }}>
+                  <Text style={{ fontSize: 14 }}>{typo('Voici l’œuf de')}</Text>
+                  <Text style={[s.titre, { fontSize: enfants[i].length > 9 ? 32 : 44, color: K.tomate, marginVertical: 6 }]}>{enfants[i]}</Text>
+                  <Text style={{ fontSize: 14, lineHeight: 1.45 }}>{typo(`Il y en a ${parEnfant} pareils, bien cachés. Trouve-les tous, et laisse les autres à leurs propriétaires !`)}</Text>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 12, gap: 6 }}>{Array.from({ length: parEnfant }, (_, n) => <View key={n} style={{ width: 22, height: 27, borderRadius: 11, borderWidth: 1.6, borderColor: K.encre }} />)}</View>
+                </View>
+              </View>
+            </View>
+          ))}
+          <Ciseaux y={DEMI} />
+        </Page>
+      ))}
+      {pages.map((lot, k) => (
+        <Page key={`o${k}`} size="A4" style={[s.page, { paddingHorizontal: 30, paddingTop: 20 }]}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+            {lot.map((i, n) => <View key={n} style={{ width: 178, height: 192, alignItems: 'center' }}><DessinPdf dessin={oeufDe(i)} taille={164} /><Text style={{ fontSize: 10, lineHeight: 1.2, marginTop: 2 }}>{enfants[i]}</Text></View>)}
+          </View>
+          <Pied>Découpez les œufs, puis cachez-les. Fait avec Farfouillo</Pied>
+        </Page>
+      ))}
+      {[0, 2].map((d) => (
+        <Page key={d} size="A4" style={s.page}>
+          {panneaux.slice(d, d + 2).map(([t, fleche], j) => (
+            <View key={t} style={{ height: DEMI, padding: 16 }}>
+              <View style={{ flex: 1, borderWidth: 5, borderColor: K.encre, borderRadius: 22, backgroundColor: K[(['soleil', 'menthe', 'rose', 'ciel'] as const)[d + j]], alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+                <Text style={[s.titre, { fontSize: 50, textAlign: 'center', lineHeight: 1.1 }]}>{typo(t)}</Text>
+                {fleche
+                  ? <Svg viewBox="0 0 200 80" style={{ width: 260, height: 104, marginTop: 20 }}><Path d={fleche === 'd' ? 'M12 28H128V8L190 40L128 72V52H12Z' : 'M188 28H72V8L10 40L72 72V52H188Z'} fill={K.tomate} stroke={K.encre} strokeWidth={6} strokeLinejoin="round" /></Svg>
+                  : <DessinPdf dessin={d + j === 2 ? EMBLEMES.paques.tresor : mascotte('paques')} cadre={d + j === 2 ? undefined : CADRE_MASCOTTE} taille={d + j === 2 ? 170 : 132} hauteur={d + j === 2 ? 170 : 178} style={{ marginTop: 14 }} />}
+              </View>
+            </View>
+          ))}
+          <Ciseaux y={DEMI} />
+        </Page>
+      ))}
     </Document>
   );
 }
