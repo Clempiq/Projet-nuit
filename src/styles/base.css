@@ -1,7 +1,8 @@
-@import '@fontsource/bagel-fat-one/400.css';
 @import '@fontsource-variable/figtree';
 @import '@fontsource/andika/400.css';
 @import '@fontsource/andika/700.css';
+/* Un seul fichier : la version découpée affichait un instant les « à » et les « 9 » dans une autre police */
+@font-face { font-family: 'Bagel Fat One'; src: url('/fonts/BagelFatOne.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
 :root {
   --encre: #1f2a5a; --encre-doux: #4b5683; --filet: #c9cfe3;

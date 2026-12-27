@@ -23,6 +23,7 @@ const robots = SITE.indexable && indexable ? 'index, follow, max-image-preview:l
     {traduction && <link rel="alternate" hreflang={langue} href={url} />}
     {traduction && <link rel="alternate" hreflang={en ? 'fr' : 'en'} href={new URL(traduction, Astro.site)} />}
     <meta name="theme-color" content="#FFC83D" />
+    <link rel="preload" href="/fonts/BagelFatOne.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/images/icone-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />

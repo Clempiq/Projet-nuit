@@ -19,7 +19,7 @@ Images : Codex sur le Vivobook, dossier ~/farfouillo (récupérées en base64 vi
 - [x] Pages SEO + PDF gratuits prêts à télécharger
 - [x] Paiement prêt à brancher (Stripe) + pages légales
 - [x] Contrôles visuels, mobile, accessibilité (axe : 0 défaut)
-- [ ] Mise en ligne Vercel : BLOQUÉ, à faire par Clem (voir LANCEMENT.md)
+- [x] En ligne sur https://farfouillo.vercel.app (importé par Clem le 27/12 à 8 h), toujours en noindex
 - [x] README + LANCEMENT.md
 
 ## Phase 2 : outils gratuits pour attirer du trafic (volumes FR/mois, difficulté)
