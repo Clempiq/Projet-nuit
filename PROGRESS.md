@@ -31,3 +31,8 @@ Images : Codex sur le Vivobook, dossier ~/farfouillo (récupérées en base64 vi
 - [x] /carte-au-tresor-a-imprimer : 590 (9)
 Etsy écarté : depuis oct. 2026, guides générés par IA interdits et vraie photo exigée.
 Vercel : la création de projet est refusée au connecteur (403), Clem doit importer le dépôt lui-même.
+
+## Phase 3
+- [x] Puzzle à partir d’une photo, économie d’encre, étiquettes du trésor
+- [x] Version anglaise (/en)
+- [x] Relecture complète des devinettes françaises

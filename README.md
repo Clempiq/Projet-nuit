@@ -6,12 +6,13 @@ Le parent choisit l'âge, l'univers et ses vraies cachettes. Le site compose l'h
 
 ## Ce qu'il y a dedans
 
-- 63 cachettes, chacune avec une devinette par niveau d'âge (189 au total)
+- 63 cachettes, chacune avec une devinette par niveau d’âge (189 par langue)
 - 9 univers : pirates, dinosaures, licornes, espace, détectives, chevaliers, Pâques, Halloween, Noël
 - 14 sortes d'énigmes, dont une fabriquée avec une photo de la vraie cachette
 - 1 ou 2 équipes, avec des parcours qui ne se croisent pas
 - 6 outils gratuits : invitations, mots mêlés, labyrinthes, messages codés, cartes au trésor, devinettes
-- 27 PDF gratuits régénérés à chaque build
+- 54 PDF gratuits (27 par langue) régénérés à chaque build
+- Français et anglais (`/en`)
 
 ## Lancer le projet
 

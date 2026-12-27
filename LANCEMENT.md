@@ -74,7 +74,7 @@ Ordre de grandeur, pas une prévision. Pour 1 000 visiteurs par mois, avec 1 à 
 
 ## 7. Idées pour la suite
 
-- Une version anglaise : « treasure hunt clues » 1 300 recherches par mois aux États-Unis (difficulté 12), « scavenger hunt clues » 1 900 (27).
+- Étendre la version anglaise (accueil, créateur, 27 PDF et énigmes sont en ligne sous `/en`) : pages par thème et par âge. « treasure hunt clues » : 1 300 recherches par mois aux États-Unis (difficulté 12), « scavenger hunt clues » : 1 900 (27). Faire relire les énigmes par un anglophone.
 - Des illustrations faites avec Codex. L'outil image n'était plus disponible sur le compte relié au Vivobook le 27/12/2026.
 - Une chasse pour adultes : « chasse au trésor adulte », 480 recherches, difficulté 9.
 - Une formule école, avec plusieurs classes et des notions à réviser dans les énigmes.
